@@ -272,14 +272,15 @@
      "chips": [
       {
        "k": "res",
-       "t": "Solicitud enviada · pendiente de confirmar"
+       "t": "Pendiente: elegir menú y confirmar"
       },
       {
        "k": "easy",
        "t": "Llano"
       }
      ],
-     "id": "dia-30-comida-los-patios-de-beatas"
+     "id": "dia-30-comida-los-patios-de-beatas",
+     "price": "Menús de grupo: Melchor 55 €, Gaspar 60 €, Baltasar 70 € por persona, con vino, cervezas, refrescos y agua"
     },
     {
      "t": "16:30",
@@ -660,7 +661,7 @@
      "id": "r-los-patios-de-beatas",
      "nombre": "Los Patios de Beatas",
      "zona": "Centro",
-     "precio": "Por confirmar",
+     "precio": "55–70 €",
      "desc": "Cocina andaluza y gran bodega en el casco antiguo, junto al Museo Picasso. Tiene salones privados para grupos.",
      "mapa": "Los Patios de Beatas Calle Beatas 43 Málaga",
      "tel": "952 210 350"
@@ -690,7 +691,7 @@
    "hora": "14:30",
    "que": "Comida en Los Patios de Beatas",
    "estado": "pendiente",
-   "detalle": "Solicitud de grupo enviada, pedido salón privado y menú de grupo. Esperando respuesta.",
+   "detalle": "Sin confirmar todavía. Nos han enviado sus menús de grupo de Navidad (55–70 € por persona, bebida incluida): falta elegir menú y contestarles. Elegir el principal con 1 semana de antelación.",
    "tel": "952 210 350"
   },
   {
@@ -913,5 +914,5 @@
    }
   ]
  },
- "actualizado": "2026-11-25"
+ "actualizado": "2026-11-29"
 }
