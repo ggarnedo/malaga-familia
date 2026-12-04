@@ -270,21 +270,22 @@
     {
      "t": "14:30",
      "meal": true,
-     "h": "Comida: Los Patios de Beatas",
-     "p": "A 3 minutos a pie de la Plaza de la Merced. Cocina andaluza con una bodega muy cuidada, en una casa con patios y salones privados: ideal para comer los 15 juntos. Precio y disponibilidad para grupo por confirmar al reservar.",
-     "map": "Los Patios de Beatas Calle Beatas 43 Málaga",
+     "h": "Comida: El Refectorium Catedral",
+     "p": "Casa de cocina malagueña tradicional con producto de mercado, pegada a la Catedral (Postigo de los Abades, 4). Mesa única para los 15. Imprescindibles para compartir: la ensaladilla, el atún de almadraba, los huevos rotos o el revuelto, pescaíto y, de carne, el solomillo. A unos 8 minutos a pie desde la Plaza de la Merced, todo llano.",
+     "map": "El Refectorium Catedral Málaga",
      "chips": [
       {
-       "k": "res",
-       "t": "Pendiente: elegir menú y confirmar"
+       "k": "free",
+       "t": "Reserva confirmada"
       },
       {
        "k": "easy",
        "t": "Llano"
       }
      ],
-     "id": "dia-30-comida-los-patios-de-beatas",
-     "price": "Menús de grupo: Melchor 55 €, Gaspar 60 €, Baltasar 70 € por persona, con vino, cervezas, refrescos y agua"
+     "id": "dia-30-comida-el-refectorium-catedral",
+     "price": "≈ 40 € por persona sin bebida (de carta; preguntar si hay menú de grupo)",
+     "tel": "952 60 23 89"
     },
     {
      "t": "16:30",
@@ -705,10 +706,10 @@
   {
    "dia": "Mié 30",
    "hora": "14:30",
-   "que": "Comida en Los Patios de Beatas",
-   "estado": "pendiente",
-   "detalle": "Sin confirmar todavía. Nos han enviado sus menús de grupo de Navidad (55–70 € por persona, bebida incluida): falta elegir menú y contestarles. Elegir el principal con 1 semana de antelación.",
-   "tel": "952 210 350"
+   "que": "Comida en El Refectorium Catedral",
+   "estado": "confirmada",
+   "detalle": "Una mesa para 15. Postigo de los Abades, 4, junto a la Catedral. Pendiente de saber si hay menú de grupo o se pide de carta.",
+   "tel": "952 60 23 89"
   },
   {
    "dia": "Mié 30",
