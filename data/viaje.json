@@ -135,12 +135,16 @@
      "meal": false
     },
     {
-     "t": "12:50",
+     "t": "13:00",
      "h": "Catedral (La Manquita)",
      "p": "A 5 minutos a pie. Visita con audioguía de unos 50 minutos: interior llano y con bancos. La subida a las cubiertas son 200 escalones en una escalera de caracol estrecha, así que mejor no esta vez.",
-     "price": "10 € con audioguía · 9 € mayores · gratis menores de 13 (sin audioguía)",
+     "price": "Entradas compradas (15) para el pase de las 13:00. Llevad el carnet de estudiante y el DNI de los mayores de 65",
      "map": "Catedral de Málaga",
      "chips": [
+      {
+       "k": "free",
+       "t": "Entradas compradas"
+      },
       {
        "k": "easy",
        "t": "Llano"
@@ -741,8 +745,8 @@
   {
    "dia": "Mar 29",
    "que": "Catedral",
-   "estado": "porhacer",
-   "detalle": "Hacia las 12:50. Menores de 13 gratis con entrada individual.",
+   "estado": "confirmada",
+   "detalle": "Compradas: 15 entradas para el pase de las 13:00 (5 generales, 2 mayores de 65, 1 estudiante, 3 jóvenes y 4 niños gratis; 93 €). Audioguía incluida, menos para los niños. Llevad el carnet de estudiante y el DNI de los mayores. No admiten devoluciones. El PDF irá en «Resguardos y entradas».",
    "url": "https://shop.articketing.com/monuments/catedral-de-malaga/"
   },
   {
