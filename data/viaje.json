@@ -80,7 +80,7 @@
    "dn": "29",
    "mo": "dic",
    "title": "La Málaga monumental",
-   "theme": "Mañana desde las 11:00 en la manzana más bonita de Málaga: Alcazaba, Teatro Romano y Catedral están a pocos minutos a pie entre sí y de El Pimpi. Por la tarde, Picasso para quien quiera y luces del Botánico.",
+   "theme": "Mañana desde las 11:00 en la manzana más bonita de Málaga: Alcazaba, Teatro Romano y Catedral están a pocos minutos a pie entre sí y de El Pimpi. Por la tarde, Picasso para quien quiera y, de noche, las luces de calle Larios.",
    "alert": "Martes: el Centre Pompidou cierra. El resto está abierto.",
    "stops": [
     {
@@ -196,24 +196,20 @@
     },
     {
      "t": "19:30",
-     "h": "Luces del Jardín Botánico La Concepción",
-     "p": "Recorrido nocturno de luces y música de unos 2 km por el jardín, a paso tranquilo y con paradas. De noche refresca y hay humedad: id bien abrigados. Unos 20 minutos en coche desde casa. Entradas por franja de 15 minutos en lucesdelaconcepcion.es (temática 2026 por confirmar).",
-     "map": "Jardín Botánico Histórico La Concepción Málaga",
+     "h": "Luces de calle Larios",
+     "p": "Tras descansar en casa, vuelta al centro en coche o taxi. Pase de las 20:30. Se llena mucho: mejor colocarse en un extremo de la calle o en la Plaza de la Constitución, sin meterse en el gentío. Chocolate con churros para cerrar.",
+     "map": "Calle Larios Málaga",
      "chips": [
       {
-       "k": "res",
-       "t": "Comprar con antelación"
-      },
-      {
-       "k": "kids",
-       "t": "Plan estrella para niños"
+       "k": "free",
+       "t": "Gratis"
       },
       {
        "k": "hill",
-       "t": "2 km a paso tranquilo"
+       "t": "Aglomeración"
       }
      ],
-     "id": "dia-29-luces-del-jardin-botanico-la-concepcion",
+     "id": "dia-29-luces-de-calle-larios",
      "meal": false
     },
     {
@@ -437,7 +433,7 @@
    "dn": "1",
    "mo": "ene",
    "title": "Año Nuevo junto al mar",
-   "theme": "Día lento. Casi todo cerrado, así que tocan paseo corto, comida larga y vistas.",
+   "theme": "Día lento junto al mar: paseo, comida larga en El Tintero, atardecer en Gibralfaro y, de noche, las luces del Botánico.",
    "alert": "1 de enero: cierran Alcazaba, Picasso, Thyssen y Museo de Málaga.",
    "stops": [
     {
@@ -486,9 +482,9 @@
      "id": "dia-1-comida-el-tintero-el-palo"
     },
     {
-     "t": "17:30",
+     "t": "17:15",
      "h": "Mirador de Gibralfaro",
-     "p": "La mejor vista de Málaga al atardecer: puerto, Alcazaba y plaza de toros. Se sube en coche hasta el aparcamiento del mirador, sin caminar.",
+     "p": "La mejor vista de Málaga al atardecer: puerto, Alcazaba y plaza de toros. Se sube en coche hasta el aparcamiento del mirador, sin caminar. Bajad hacia las 18:00 para llegar al Botánico.",
      "map": "Mirador de Gibralfaro Málaga",
      "chips": [
       {
@@ -504,21 +500,33 @@
      "meal": false
     },
     {
-     "t": "19:30",
-     "h": "Luces de calle Larios",
-     "p": "Pase de las 20:30. Se llena mucho: mejor colocarse en un extremo de la calle o en la Plaza de la Constitución, sin meterse en el gentío. Chocolate con churros para cerrar.",
-     "map": "Calle Larios Málaga",
+     "t": "18:30",
+     "h": "Luces del Botánico: «Navidad en el Jardín de Oz»",
+     "p": "Recorrido nocturno de unos 2 km por el jardín, siguiendo el camino de luces amarillas de Oz, a paso tranquilo y con paradas (60–90 min). Palomitas de regalo para los menores de 12. De noche refresca y hay humedad: id bien abrigados. Unos 15 minutos en coche desde Gibralfaro; aparcamiento vigilado junto al jardín.",
+     "map": "Jardín Botánico Histórico La Concepción Málaga",
      "chips": [
       {
-       "k": "free",
-       "t": "Gratis"
+       "k": "res",
+       "t": "Entradas pendientes"
+      },
+      {
+       "k": "kids",
+       "t": "Plan estrella para niños"
       },
       {
        "k": "hill",
-       "t": "Aglomeración"
+       "t": "2 km a paso tranquilo"
       }
      ],
-     "id": "dia-1-luces-de-calle-larios",
+     "id": "dia-1-luces-del-jardin-botanico-la-concepcion",
+     "meal": false,
+     "price": "Pase de las 18:30 · 15,50 € adulto · 11,50 € niño de 3 a 12 · ≈ 216 € los 15 (se intentará tarifa de grupo, 11,30 €)"
+    },
+    {
+     "t": "20:30",
+     "h": "Cena en casa",
+     "p": "",
+     "id": "dia-1-cena-en-casa",
      "meal": false
     }
    ],
@@ -751,13 +759,6 @@
   },
   {
    "dia": "Mar 29",
-   "que": "Luces del Botánico",
-   "estado": "porhacer",
-   "detalle": "Comprar en cuanto abra la venta de 2026; se agotan. Pases desde las 18:30.",
-   "url": "https://laconcepcion.malaga.eu/es/"
-  },
-  {
-   "dia": "Mar 29",
    "que": "Museo Picasso (opcional)",
    "estado": "porhacer",
    "detalle": "Uno o dos días antes, cuando se sepa quién va.",
@@ -768,6 +769,13 @@
    "que": "Museo Automovilístico y de la Moda",
    "estado": "porhacer",
    "detalle": "Se puede comprar en taquilla. Reducida de 6 a 15 años."
+  },
+  {
+   "dia": "Vie 1",
+   "que": "Luces del Botánico",
+   "estado": "pendiente",
+   "detalle": "Pase del viernes 1 de enero a las 18:30 (todos los pases libres a 4 dic). 11 adultos a 15,50 € y 4 niños a 11,50 € = 216,50 €. Antes de pagar, llamar al 958 10 81 81 (lunes a viernes, 9:00–14:00) para pedir tarifa de grupo (11,30 €, ≈ 170 €). Sin descuento de familia numerosa ni de mayores.",
+   "url": "https://lucesdelaconcepcion.es/"
   }
  ],
  "nochevieja": {
