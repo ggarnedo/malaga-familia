@@ -101,9 +101,13 @@
      "t": "11:00",
      "h": "Alcazaba",
      "p": "Fortaleza-palacio musulmán con patios, fuentes, jardines y vistas al puerto. A los niños les encanta. Unos 90 minutos a ritmo tranquilo. Hay ascensor desde la calle Guillén Sotelo, detrás del Ayuntamiento, para ahorrarse la subida.",
-     "price": "7 € adulto · 3 € mayores de 65 de la UE · gratis menores de 6. Con 15 personas, pedid tarifa de grupo: 5 € por persona",
+     "price": "Entradas compradas (15). Llevad carnet de familia numerosa y DNI de los mayores de 65",
      "map": "Alcazaba de Málaga",
      "chips": [
+      {
+       "k": "free",
+       "t": "Entradas compradas"
+      },
       {
        "k": "hill",
        "t": "Cuestas · ascensor opcional"
@@ -730,8 +734,8 @@
   {
    "dia": "Mar 29",
    "que": "Alcazaba",
-   "estado": "porhacer",
-   "detalle": "Franja de las 11:00. Tarifa de grupo (10 o más): 5 € por persona.",
+   "estado": "confirmada",
+   "detalle": "Compradas: 15 entradas (11 reducidas y 4 normales, 61 €). Valen para todo el día, sin hora fija. Llevad el carnet de familia numerosa y el DNI de los dos mayores de 65. Gerardo tiene el PDF con los códigos.",
    "url": "https://alcazabaygibralfaro.janto.es/"
   },
   {
@@ -914,5 +918,5 @@
    }
   ]
  },
- "actualizado": "2026-11-29"
+ "actualizado": "2026-12-04"
 }
