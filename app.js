@@ -24,7 +24,10 @@ const S = {
   draftTarea: { titulo: '', dia: '' },
   draftGasto: null,
   confirmar: null,
-  installPrompt: null
+  installPrompt: null,
+  docs: null,
+  docsCargando: false,
+  docTitulo: ''
 };
 
 /* ── Utilidades ─────────────────────────────────────────────────────────── */
@@ -272,6 +275,89 @@ function bloqueNochevieja(){
     h('p', { class: 'small', style: 'margin-top:12px' }, n.descartadas));
 }
 
+/* ── Documentos privados (resguardos y entradas) ───────────────────────── */
+const TIPOS_DOC = { pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', heic: 'image/heic' };
+async function cargarDocs(){
+  if (!BACKEND || !S.clave || S.docsCargando) return;
+  S.docsCargando = true;
+  try{ S.docs = await rpc('listar_documentos', { p_clave: S.clave }); }
+  catch(e){ S.docs = S.docs || []; if (/listar_documentos/.test(e.message)) S.docsError = true; }
+  S.docsCargando = false;
+  if (S.view === 'reservas' && !editing()) render();
+}
+function leerArchivo(file){
+  return new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = ko; r.readAsDataURL(file); });
+}
+async function subirDoc(file){
+  const ext = (file.name.split('.').pop() || '').toLowerCase();
+  const tipo = Object.values(TIPOS_DOC).includes(file.type) ? file.type : TIPOS_DOC[ext];
+  if (!tipo){ toast('Solo se pueden subir PDF o fotos (JPG, PNG, HEIC).'); return; }
+  if (file.size > 8 * 1024 * 1024){ toast('El archivo pasa de 8 MB. Prueba con uno más pequeño.'); return; }
+  const titulo = (S.docTitulo || '').trim() || file.name.replace(/\.[^.]+$/, '');
+  S.busy = true; render();
+  try{
+    const datos = await leerArchivo(file);
+    await rpc('subir_documento', { p_clave: S.clave, p_titulo: titulo.slice(0, 80), p_tipo: tipo, p_datos: datos, p_tamano: file.size });
+    S.docTitulo = ''; toast('Documento subido');
+  }catch{ toast('No se ha podido subir. Revisa la conexión y prueba otra vez.'); }
+  S.busy = false;
+  await cargarDocs(); render();
+}
+async function abrirDoc(d){
+  const sheet = document.getElementById('sheet');
+  const box = h('div', { class: 'sheet', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'doc-t' },
+    h('h2', { id: 'doc-t' }, d.titulo), h('p', { class: 'lead' }, 'Cargando…'));
+  sheet.replaceChildren(box); sheet.hidden = false;
+  try{
+    const r = await rpc('ver_documento', { p_clave: S.clave, p_id: d.id });
+    const bin = atob(r.datos); const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const blob = new Blob([bytes], { type: r.tipo });
+    const url = URL.createObjectURL(blob);
+    const ext = r.tipo === 'application/pdf' ? '.pdf' : r.tipo === 'image/png' ? '.png' : '.jpg';
+    const nombreArchivo = d.titulo.replace(/[^\w\-áéíóúñÁÉÍÓÚÑ ]+/g, '').trim() + ext;
+    box.replaceChildren(
+      h('h2', { id: 'doc-t' }, d.titulo),
+      r.tipo.startsWith('image/') && r.tipo !== 'image/heic'
+        ? h('img', { src: url, alt: d.titulo, style: 'display:block;max-width:100%;border-radius:10px;border:1px solid var(--line);margin:8px 0' })
+        : h('p', { class: 'lead' }, 'Pulsa «Abrir» para verlo. En la puerta pueden escanear el código desde la pantalla del móvil.'),
+      h('div', { class: 'actions' },
+        h('a', { class: 'btn ghost', href: url, download: nombreArchivo, style: 'text-decoration:none' }, 'Guardar'),
+        h('a', { class: 'btn sea', href: url, target: '_blank', rel: 'noopener', style: 'text-decoration:none' }, 'Abrir'),
+        h('button', { class: 'btn ghost', type: 'button', onclick: () => { URL.revokeObjectURL(url); cerrarHoja(); } }, 'Cerrar')));
+  }catch{
+    box.replaceChildren(h('h2', { id: 'doc-t' }, d.titulo), h('p', { class: 'err' }, 'No se ha podido abrir el documento. Revisa la conexión.'),
+      h('div', { class: 'actions' }, h('button', { class: 'btn ghost', type: 'button', onclick: cerrarHoja }, 'Cerrar')));
+  }
+}
+function bloqueDocs(){
+  if (!BACKEND) return null;
+  const sec = [h('div', { class: 'sub-h' }, 'Resguardos y entradas · privado')];
+  if (!S.clave){
+    sec.push(h('div', { class: 'notice' }, h('h3', null, 'Protegidos con la clave familiar'),
+      h('p', { style: 'margin:4px 0 12px' }, 'Los PDF de entradas y reservas solo se ven al entrar con la clave.'),
+      h('button', { class: 'btn sea', type: 'button', onclick: () => abrirEntrada(1) }, 'Entrar')));
+    return sec;
+  }
+  if (S.docs === null){ cargarDocs(); sec.push(h('p', { class: 'small' }, 'Cargando documentos…')); return sec; }
+  if (S.docsError){ sec.push(h('div', { class: 'notice' }, 'Falta activar los documentos en la base de datos. Gerardo tiene que ejecutar el archivo documentos.sql en Supabase.')); return sec; }
+  const kb = n => n > 1048576 ? (n / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+  if (S.docs.length){
+    sec.push(h('ul', { class: 'glist' }, S.docs.map(d => h('li', { class: 'gitem' },
+      h('span', { class: 'c' }, d.titulo),
+      h('span', { class: 's' }, (d.tipo === 'application/pdf' ? 'PDF' : 'Foto') + ' · ' + kb(d.tamano)),
+      h('span', { class: 'a' },
+        h('button', { class: 'btn sea', type: 'button', style: 'padding:6px 12px', onclick: () => abrirDoc(d) }, 'Abrir'),
+        botonBorrar('d' + d.id, async () => { S.busy = true; render(); try{ await rpc('borrar_documento', { p_clave: S.clave, p_id: d.id }); toast('Documento borrado'); }catch{ toast('No se ha podido borrar.'); } S.busy = false; await cargarDocs(); render(); }))))));
+  } else sec.push(h('p', { class: 'small' }, 'Todavía no hay documentos. Sube aquí los PDF de las entradas y las confirmaciones de reserva.'));
+  const file = h('input', { type: 'file', id: 'doc-file', accept: 'application/pdf,image/*', style: 'display:none', onchange: e => { const f = e.target.files[0]; if (f) subirDoc(f); e.target.value = ''; } });
+  sec.push(h('div', { class: 'panel form', style: 'margin-top:10px' },
+    h('div', { class: 'row' },
+      h('label', { class: 'f', for: 'doc-titulo' }, 'Nombre del documento', h('input', { type: 'text', id: 'doc-titulo', maxlength: '80', placeholder: 'Por ejemplo: Entradas Alcazaba 29 dic', value: S.docTitulo, oninput: e => { S.docTitulo = e.target.value; } }))),
+    h('div', null, file, h('button', { class: 'btn sea', type: 'button', disabled: S.busy || null, onclick: () => file.click() }, S.busy ? 'Subiendo…' : 'Subir PDF o foto'))));
+  return sec;
+}
+
 /* ── Vista: reservas ────────────────────────────────────────────────────── */
 const ESTADO = { confirmada: 'Confirmada', pendiente: 'Pendiente', porhacer: 'Por hacer' };
 function viewReservas(){
@@ -292,6 +378,7 @@ function viewReservas(){
     h('p', { class: 'lead' }, 'Qué está cerrado y qué falta. Lo actualiza Gerardo.'),
     h('div', { class: 'status-sum' }, ['confirmada', 'pendiente', 'porhacer'].map(k =>
       h('span', { class: 'pill ' + k }, cuenta(k) + ' ' + ESTADO[k].toLowerCase()))),
+    bloqueDocs(),
     h('div', { class: 'sub-h' }, 'Comidas y cenas'),
     h('div', { class: 'rlist' }, v.reservas.map(item)),
     h('div', { class: 'sub-h' }, 'Entradas'),
@@ -375,7 +462,7 @@ function abrirEntrada(paso){
       f,
       h('div', { class: 'actions' },
         h('button', { class: 'btn link', type: 'button', onclick: () => {
-          S.clave = null; S.yo = null; S.datos = null; store.del('clave'); store.del('yo'); cerrarHoja(); render();
+          S.clave = null; S.yo = null; S.datos = null; S.docs = null; store.del('clave'); store.del('yo'); cerrarHoja(); render();
         } }, 'Salir de este móvil'),
         h('button', { class: 'btn ghost', type: 'button', onclick: cerrarHoja }, 'Cerrar')));
     sheet.replaceChildren(box); sheet.hidden = false;
