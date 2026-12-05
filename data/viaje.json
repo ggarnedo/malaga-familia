@@ -80,7 +80,7 @@
    "dn": "29",
    "mo": "dic",
    "title": "La Málaga monumental",
-   "theme": "Mañana desde las 11:00 en la manzana más bonita de Málaga: Alcazaba, Teatro Romano y Catedral están a pocos minutos a pie entre sí y de El Pimpi. Por la tarde, Picasso para quien quiera y, de noche, las luces de calle Larios.",
+   "theme": "Mañana desde las 11:00 en la manzana más bonita de Málaga: Alcazaba, Teatro Romano y Catedral están a pocos minutos a pie entre sí y de El Pimpi. Por la tarde, paseo por el centro y, de noche, las luces de calle Larios.",
    "alert": "Martes: el Centre Pompidou cierra. El resto está abierto.",
    "stops": [
     {
@@ -170,21 +170,20 @@
     },
     {
      "t": "16:15",
-     "h": "Museo Picasso o paseo por el centro",
-     "p": "Picasso está pegado a El Pimpi y abre hasta las 19:00; la visita lleva entre 1 y 2 horas. Quien prefiera, paseo por calle Granada y calle Larios.",
-     "price": "Picasso: 9,50 € · reducida para menores de 17",
-     "map": "Museo Picasso Málaga",
+     "h": "Paseo por el centro",
+     "p": "Sobremesa a pie por calle Granada, la Plaza de la Merced y calle Larios, con escaparates y adornos de Navidad. El Museo Picasso queda para la mañana del 31.",
+     "map": "Calle Granada Málaga",
      "chips": [
       {
-       "k": "res",
-       "t": "Entradas online"
+       "k": "free",
+       "t": "Gratis"
       },
       {
        "k": "easy",
-       "t": "Interior, sin esfuerzo"
+       "t": "Llano"
       }
      ],
-     "id": "dia-29-museo-picasso-o-paseo-por-el-centro",
+     "id": "dia-29-paseo-por-el-centro",
      "meal": false
     },
     {
@@ -356,31 +355,32 @@
    "mo": "dic",
    "nye": true,
    "title": "Nochevieja",
-   "theme": "Mañana tranquila de museo y tapeo en el mercado; tarde en casa y gran cena de Nochevieja sin que nadie cocine.",
+   "theme": "Mañana tranquila en el Museo Picasso y tapeo en el mercado; tarde en casa y gran cena de Nochevieja sin que nadie cocine.",
    "alert": "Día 31: la Alcazaba cierra y los museos abren solo por la mañana (hasta las 15:00). Esa noche nadie conduce: taxis si alguien baja al centro.",
    "stops": [
     {
      "t": "11:00",
-     "h": "Museo Carmen Thyssen",
-     "p": "Pintura española y andaluza del siglo XIX: Sorolla, Zurbarán, Fortuny. Pequeño, llano y muy agradable. El 31 abre hasta las 15:00. Menores de 18, gratis.",
-     "map": "Museo Carmen Thyssen Málaga",
+     "h": "Museo Picasso",
+     "p": "En el Palacio de Buenavista, junto a El Pimpi: más de 200 obras de Picasso, que nació en Málaga. Interior llano, con ascensor. El 31 abre solo hasta las 15:00, así que mejor entrar a las 11:00. La visita lleva entre 1 y 2 horas.",
+     "map": "Museo Picasso Málaga",
      "chips": [
       {
-       "k": "kids",
-       "t": "Visita de 1 hora"
+       "k": "res",
+       "t": "Entradas online"
       },
       {
        "k": "easy",
        "t": "Interior, sin esfuerzo"
       }
      ],
-     "id": "dia-31-museo-carmen-thyssen",
-     "meal": false
+     "id": "dia-31-museo-picasso",
+     "meal": false,
+     "price": "9,50 € · reducida para menores de 17"
     },
     {
-     "t": "12:30",
+     "t": "13:00",
      "h": "Mercado de Atarazanas",
-     "p": "Mercado central con vidriera histórica, a 5 minutos del Thyssen. Paseo entre puestos de pescado, fruta y especias.",
+     "p": "Mercado central con vidriera histórica, a 10 minutos a pie del Picasso. Paseo entre puestos de pescado, fruta y especias.",
      "map": "Mercado Central de Atarazanas Málaga",
      "chips": [
       {
@@ -392,7 +392,7 @@
      "meal": false
     },
     {
-     "t": "13:30",
+     "t": "13:45",
      "meal": true,
      "h": "Comida ligera en Atarazanas",
      "p": "Tapeo en las barras del mercado para no llegar llenos a la cena.",
@@ -759,17 +759,17 @@
    "url": "https://shop.articketing.com/monuments/catedral-de-malaga/"
   },
   {
-   "dia": "Mar 29",
-   "que": "Museo Picasso (opcional)",
-   "estado": "porhacer",
-   "detalle": "Uno o dos días antes, cuando se sepa quién va.",
-   "url": "https://www.museopicassomalaga.org/"
-  },
-  {
    "dia": "Mié 30",
    "que": "Museo Automovilístico y de la Moda",
    "estado": "porhacer",
    "detalle": "Se puede comprar en taquilla. Reducida de 6 a 15 años."
+  },
+  {
+   "dia": "Jue 31",
+   "que": "Museo Picasso",
+   "estado": "porhacer",
+   "detalle": "Comprar online unos días antes para el pase de las 11:00. El 31 el museo cierra a las 15:00.",
+   "url": "https://www.museopicassomalaga.org/"
   },
   {
    "dia": "Vie 1",
@@ -931,5 +931,5 @@
    }
   ]
  },
- "actualizado": "2026-12-04"
+ "actualizado": "2026-12-05"
 }
