@@ -365,8 +365,8 @@
      "map": "Museo Picasso Málaga",
      "chips": [
       {
-       "k": "res",
-       "t": "Entradas online"
+       "k": "free",
+       "t": "Entradas compradas"
       },
       {
        "k": "easy",
@@ -375,7 +375,7 @@
      ],
      "id": "dia-31-museo-picasso",
      "meal": false,
-     "price": "9,50 € · reducida para menores de 17"
+     "price": "Entradas compradas (15) para el pase de las 11:00 · 98 €"
     },
     {
      "t": "13:00",
@@ -766,9 +766,9 @@
   {
    "dia": "Jue 31",
    "que": "Museo Picasso",
-   "estado": "pendiente",
-   "detalle": "Pase de las 11:00. La web solo vende hasta 6 entradas, así que el 5 dic pedimos la reserva de grupo por correo a grupos@mpicassom.org (ticket nº 2102145). Esperando confirmación y forma de pago. Previsto: 5 generales a 13 €, 2 mayores de 65 y 1 estudiante a 11 €, el resto gratis (16 años o menos): 98 €. El 31 cierra a las 15:00.",
-   "url": "https://www.museopicassomalaga.org/"
+   "estado": "confirmada",
+   "detalle": "Compradas: 15 entradas para el pase de las 11:00, en 3 compras (la web solo deja 6 por compra). Localizadores 112911370 (5 generales y 1 mayor de 65, 76 €), 112912547 (1 mayor de 65, 1 estudiante y 4 de 16 años o menos, 22 €) y 112912773 (3 de 16 años o menos, gratis). Total 98 €. Las entradas llegaron por correo a gerargargar@yahoo.es. Llevad el DNI de los mayores de 65, el carnet de estudiante y algo que acredite la edad de los menores. El 31 cierra a las 15:00.",
+   "url": "https://tickets.museopicassomalaga.org/"
   },
   {
    "dia": "Vie 1",
