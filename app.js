@@ -27,7 +27,15 @@ const S = {
   installPrompt: null,
   docs: null,
   docsCargando: false,
-  docTitulo: ''
+  docTitulo: '',
+  fotos: null,          // lista cargada (miniaturas), de la más reciente a la más antigua
+  fotosResumen: null,   // { total, bytes }
+  fotosHayMas: false,
+  fotosCargando: false,
+  fotosError: false,
+  fotoDia: null,        // día elegido para las fotos que se suben
+  fotoPie: '',
+  subiendo: null        // { hecho, total, fallos }
 };
 
 /* ── Utilidades ─────────────────────────────────────────────────────────── */
@@ -53,6 +61,7 @@ const ICONS = {
   comer: '<svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8M7 7h4M16.5 3c-1.7 0-2.5 2.5-2.5 5.5S15 13 16.5 13V21"/></svg>',
   tareas: '<svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L6.8 5M3.5 12l1.2 1.2 2.1-2.2M3.5 18l1.2 1.2 2.1-2.2"/></svg>',
   gastos: '<svg viewBox="0 0 24 24"><path d="M17 6.5A6.5 6.5 0 1 0 17 17.5"/><path d="M4.5 10.5h9M4.5 13.5h9"/></svg>',
+  fotos: '<svg viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.4-2h5.8l1.4 2h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.4"/></svg>',
   info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.1"/></svg>'
 };
 function icon(name){ const s = document.createElement('span'); s.innerHTML = ICONS[name]; return s.firstChild; }
@@ -191,7 +200,7 @@ function renderBanner(){
 /* ── Barra de pestañas ──────────────────────────────────────────────────── */
 const TABS = [
   ['plan', 'Plan'], ['reservas', 'Reservas'], ['comer', 'Comer'],
-  ['tareas', 'Tareas'], ['gastos', 'Gastos'], ['info', 'Info']
+  ['fotos', 'Fotos'], ['tareas', 'Tareas'], ['gastos', 'Gastos'], ['info', 'Info']
 ];
 function renderTabs(){
   const nav = document.getElementById('tabbar');
@@ -462,13 +471,254 @@ function abrirEntrada(paso){
       f,
       h('div', { class: 'actions' },
         h('button', { class: 'btn link', type: 'button', onclick: () => {
-          S.clave = null; S.yo = null; S.datos = null; S.docs = null; store.del('clave'); store.del('yo'); cerrarHoja(); render();
+          S.clave = null; S.yo = null; S.datos = null; S.docs = null; S.fotos = null; S.fotosResumen = null; store.del('clave'); store.del('yo'); cerrarHoja(); render();
         } }, 'Salir de este móvil'),
         h('button', { class: 'btn ghost', type: 'button', onclick: cerrarHoja }, 'Cerrar')));
     sheet.replaceChildren(box); sheet.hidden = false;
   };
   if (!BACKEND) return;
   pintar(paso === 2 && S.clave ? 2 : 1);
+}
+
+/* ── Vista: fotos ───────────────────────────────────────────────────────── */
+// Las fotos se reducen en el móvil antes de subirlas (lado mayor 1600 px) para que quepan muchas.
+const FOTO_MAX = 1600, FOTO_Q = 0.82, MINI_MAX = 360, MINI_Q = 0.7;
+const diaLabel = id => { const d = S.viaje.dias.find(x => x.id === id); return d ? d.wd + ' ' + d.dn + ' ' + d.mo : 'Otros días'; };
+const mb = n => (n / 1048576).toFixed(n > 104857600 ? 0 : 1).replace('.', ',') + ' MB';
+
+async function cargarFotos(mas){
+  if (!BACKEND || !S.clave || S.fotosCargando) return;
+  S.fotosCargando = true;
+  try{
+    const antes = mas && S.fotos && S.fotos.length ? S.fotos[S.fotos.length - 1].creado : null;
+    const [lote, resumen] = await Promise.all([
+      rpc('listar_fotos', { p_clave: S.clave, p_antes: antes, p_limite: 60 }),
+      rpc('resumen_fotos', { p_clave: S.clave })
+    ]);
+    S.fotos = mas && S.fotos ? S.fotos.concat(lote) : lote;
+    S.fotosHayMas = lote.length === 60;
+    S.fotosResumen = resumen; S.fotosError = false;
+  }catch(e){
+    S.fotos = S.fotos || [];
+    if (/listar_fotos|resumen_fotos|does not exist/.test(e.message)) S.fotosError = true;
+    else toast('No se han podido cargar las fotos. Revisa la conexión.');
+  }
+  S.fotosCargando = false;
+  if (S.view === 'fotos' && !editing()) render();
+}
+
+function cargarImagen(file){
+  return new Promise((ok, ko) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); ok(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); ko(new Error('formato')); };
+    img.src = url;
+  });
+}
+function aJpeg(img, max, q){
+  const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+  const w = Math.max(1, Math.round(img.naturalWidth * k)), hgt = Math.max(1, Math.round(img.naturalHeight * k));
+  const c = document.createElement('canvas'); c.width = w; c.height = hgt;
+  const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, hgt); ctx.drawImage(img, 0, 0, w, hgt);
+  return new Promise((ok, ko) => c.toBlob(b => b ? ok({ blob: b, w, h: hgt }) : ko(new Error('canvas')), 'image/jpeg', q));
+}
+function blobB64(blob){
+  return new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = ko; r.readAsDataURL(blob); });
+}
+function diaFotoPorDefecto(){
+  if (S.fotoDia !== null) return S.fotoDia;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(hoyISO());
+  const id = 'dia-' + Number(m[3]);
+  const enViaje = (m[1] === '2026' && m[2] === '12') || (m[1] === '2027' && m[2] === '01');
+  return enViaje && S.viaje.dias.some(d => d.id === id) ? id : '';
+}
+
+async function subirFotos(files){
+  files = [...files].filter(f => f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name));
+  if (!files.length){ toast('Elige fotos (JPG, PNG o las del móvil).'); return; }
+  if (!S.yo){ abrirEntrada(2); return; }
+  const dia = diaFotoPorDefecto(), pie = S.fotoPie.trim().slice(0, 140);
+  S.subiendo = { hecho: 0, total: files.length, fallos: 0, formato: 0 };
+  render();
+  for (const f of files){
+    try{
+      const img = await cargarImagen(f);
+      const grande = await aJpeg(img, FOTO_MAX, FOTO_Q);
+      const mini = await aJpeg(img, MINI_MAX, MINI_Q);
+      await rpc('subir_foto', {
+        p_clave: S.clave, p_persona: S.yo.id, p_dia: dia, p_pie: pie,
+        p_miniatura: await blobB64(mini.blob), p_datos: await blobB64(grande.blob),
+        p_ancho: grande.w, p_alto: grande.h, p_tamano: grande.blob.size,
+        p_tomada: f.lastModified ? new Date(f.lastModified).toISOString() : null
+      });
+    }catch(e){
+      S.subiendo.fallos++;
+      if (e.message === 'formato') S.subiendo.formato++;
+      if (e.clave){ S.clave = null; store.del('clave'); toast('La clave familiar ha cambiado. Vuelve a entrar.'); break; }
+    }
+    S.subiendo.hecho++;
+    if (S.view === 'fotos') render();
+  }
+  const r = S.subiendo; S.subiendo = null; S.fotoPie = '';
+  const ok = r.hecho - r.fallos;
+  if (!r.fallos) toast(ok === 1 ? 'Foto subida' : ok + ' fotos subidas');
+  else if (r.formato === r.fallos) toast((ok ? ok + ' subidas. ' : '') + r.fallos + ' no se pueden leer en este navegador (prueba desde el móvil).');
+  else toast((ok ? ok + ' subidas. ' : '') + r.fallos + ' han fallado. Revisa la conexión y vuelve a intentarlo.');
+  S.fotos = null; await cargarFotos(); render();
+}
+
+async function fotoGrande(id){
+  const r = await rpc('ver_foto', { p_clave: S.clave, p_id: id });
+  if (!r) throw new Error('no existe');
+  const bin = atob(r.datos); const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Blob([bytes], { type: 'image/jpeg' });
+}
+const nombreFoto = (f, n) => 'Malaga-' + (f.dia ? diaLabel(f.dia).replace(/\s+/g, '-') : 'viaje') + '-' + String(n).padStart(3, '0') + '.jpg';
+function guardarBlob(blob, nombreArchivo){
+  const url = URL.createObjectURL(blob);
+  const a = h('a', { href: url, download: nombreArchivo, style: 'display:none' });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+function abrirFoto(idx){
+  const sheet = document.getElementById('sheet');
+  const lista = S.fotos;
+  const f = lista[idx];
+  if (!f) return;
+  let blob = null, url = null;
+  const soltar = () => { if (url) URL.revokeObjectURL(url); url = null; };
+  const cerrar = () => { soltar(); cerrarHoja(); };
+  const ir = i => { soltar(); abrirFoto(i); };
+  const img = h('img', { src: 'data:image/jpeg;base64,' + f.miniatura, alt: f.pie || 'Foto del viaje', class: 'foto-grande' });
+  const meta = h('p', { class: 'small', style: 'margin:6px 0 0' },
+    diaLabel(f.dia) + ' · subida por ' + (f.persona ? nombre(f.persona) : 'alguien'));
+  const nombreArchivo = nombreFoto(f, lista.length - idx);
+  const bGuardar = h('button', { class: 'btn sea', type: 'button', disabled: true, onclick: () => blob && guardarBlob(blob, nombreArchivo) }, 'Descargar');
+  const puedeCompartir = !!(navigator.canShare && navigator.share);
+  const bCompartir = puedeCompartir ? h('button', { class: 'btn ghost', type: 'button', disabled: true, onclick: async () => {
+    if (!blob) return;
+    const file = new File([blob], nombreArchivo, { type: 'image/jpeg' });
+    try{ if (navigator.canShare({ files: [file] })) await navigator.share({ files: [file] }); else guardarBlob(blob, nombreArchivo); }catch{}
+  } }, 'Guardar en el móvil') : null;
+  let confirmando = false;
+  const bBorrar = h('button', { class: 'btn link', type: 'button', onclick: async () => {
+    if (!confirmando){ confirmando = true; bBorrar.textContent = '¿Seguro? Pulsa otra vez para borrarla'; bBorrar.style.color = 'var(--warn)'; return; }
+    bBorrar.disabled = true;
+    try{ await rpc('borrar_foto', { p_clave: S.clave, p_id: f.id }); toast('Foto borrada'); cerrar(); S.fotos = null; await cargarFotos(); render(); }
+    catch{ toast('No se ha podido borrar.'); bBorrar.disabled = false; }
+  } }, 'Borrar');
+  const box = h('div', { class: 'sheet foto-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Foto del viaje' },
+    h('div', { class: 'foto-marco' }, img,
+      idx > 0 ? h('button', { class: 'foto-nav prev', type: 'button', 'aria-label': 'Foto anterior', onclick: () => ir(idx - 1) }, '‹') : null,
+      idx < lista.length - 1 ? h('button', { class: 'foto-nav next', type: 'button', 'aria-label': 'Foto siguiente', onclick: () => ir(idx + 1) }, '›') : null),
+    f.pie ? h('p', { style: 'margin:10px 0 0;font-weight:600' }, f.pie) : null,
+    meta,
+    h('div', { class: 'actions' }, bBorrar, bCompartir, bGuardar,
+      h('button', { class: 'btn ghost', type: 'button', onclick: cerrar }, 'Cerrar')));
+  sheet.replaceChildren(box); sheet.hidden = false;
+  fotoGrande(f.id).then(b => {
+    if (sheet.firstChild !== box) return;
+    blob = b; url = URL.createObjectURL(b); img.src = url;
+    bGuardar.disabled = false; if (bCompartir) bCompartir.disabled = false;
+  }).catch(() => { meta.append(' · no se ha podido cargar en grande'); });
+}
+
+let jszip = null;
+function cargarZip(){
+  if (window.JSZip) return Promise.resolve(window.JSZip);
+  if (jszip) return jszip;
+  jszip = new Promise((ok, ko) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+    s.onload = () => ok(window.JSZip); s.onerror = () => { jszip = null; ko(new Error('zip')); };
+    document.head.append(s);
+  });
+  return jszip;
+}
+async function descargarDia(dia, label){
+  if (S.subiendo || S.busy) return;
+  S.busy = true; render();
+  try{
+    const [JSZip, ids] = await Promise.all([cargarZip(), rpc('ids_fotos', { p_clave: S.clave, p_dia: dia })]);
+    if (!ids.length){ toast('No hay fotos para descargar.'); return; }
+    const zip = new JSZip();
+    for (let i = 0; i < ids.length; i++){
+      toast('Preparando ' + (i + 1) + ' de ' + ids.length + '…');
+      const r = await rpc('ver_foto', { p_clave: S.clave, p_id: ids[i].id });
+      if (r) zip.file(nombreFoto({ dia: ids[i].dia }, i + 1), r.datos, { base64: true });
+    }
+    toast('Creando el archivo…');
+    const blob = await zip.generateAsync({ type: 'blob' });
+    guardarBlob(blob, 'Fotos-Malaga-' + label.replace(/\s+/g, '-') + '.zip');
+    toast('Descarga lista: ' + ids.length + (ids.length === 1 ? ' foto' : ' fotos'));
+  }catch{ toast('No se ha podido preparar la descarga. Revisa la conexión.'); }
+  finally{ S.busy = false; render(); }
+}
+
+function viewFotos(){
+  const sec = h('section', null, h('h2', null, 'Fotos del viaje'),
+    h('p', { class: 'lead' }, 'Subid aquí vuestras fotos y todos las podréis ver y descargar.'));
+  if (!BACKEND){ sec.append(avisoSinBackend()); return sec; }
+  if (!S.clave){ sec.append(avisoEntrar('las fotos')); return sec; }
+  if (S.fotos === null){ cargarFotos(); sec.append(h('p', { class: 'small' }, 'Cargando fotos…')); return sec; }
+  if (S.fotosError){ sec.append(h('div', { class: 'notice' }, h('h3', null, 'Falta un paso'), 'Las fotos se activan cuando Gerardo ejecute el archivo fotos.sql en Supabase.')); return sec; }
+
+  // Subir
+  const dia = diaFotoPorDefecto();
+  const input = h('input', { type: 'file', id: 'foto-file', accept: 'image/*', multiple: true, style: 'display:none',
+    onchange: e => { const fs = e.target.files; if (fs && fs.length) subirFotos(fs); e.target.value = ''; } });
+  const sub = S.subiendo;
+  sec.append(h('div', { class: 'panel form' },
+    h('h3', null, 'Subir fotos'),
+    h('div', { class: 'row' },
+      h('label', { class: 'f', for: 'foto-dia' }, 'De qué día son',
+        h('select', { id: 'foto-dia', disabled: sub ? true : null, onchange: e => { S.fotoDia = e.target.value; } },
+          S.viaje.dias.map(d => h('option', { value: d.id, selected: d.id === dia ? true : null }, d.wd + ' ' + d.dn + ' ' + d.mo + ' · ' + d.title)),
+          h('option', { value: '', selected: dia === '' ? true : null }, 'Otro día'))),
+      h('label', { class: 'f', for: 'foto-pie' }, 'Comentario (opcional)',
+        h('input', { type: 'text', id: 'foto-pie', maxlength: '140', placeholder: 'Por ejemplo: comida en El Pimpi', value: S.fotoPie, disabled: sub ? true : null, oninput: e => { S.fotoPie = e.target.value; } }))),
+    sub
+      ? h('div', null,
+          h('p', { style: 'margin:0 0 6px;font-weight:600' }, 'Subiendo ' + Math.min(sub.hecho + 1, sub.total) + ' de ' + sub.total + '…'),
+          h('div', { class: 'progreso', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(sub.total), 'aria-valuenow': String(sub.hecho) },
+            h('span', { style: 'width:' + Math.round(sub.hecho / sub.total * 100) + '%' })),
+          h('p', { class: 'small', style: 'margin:6px 0 0' }, 'No cierres la app hasta que termine.'))
+      : h('div', null, input,
+          h('button', { class: 'btn sea', type: 'button', disabled: S.busy || null, onclick: () => { if (!S.yo){ abrirEntrada(2); return; } input.click(); } }, 'Elegir fotos'),
+          h('p', { class: 'small', style: 'margin:8px 0 0' }, 'Puedes elegir varias a la vez. Se guardan en buena calidad para ver y compartir (lado mayor de 1600 px).'))));
+
+  // Galería
+  const res = S.fotosResumen || { total: 0, bytes: 0 };
+  if (!S.fotos.length){
+    sec.append(h('div', { class: 'notice' }, h('h3', null, 'Todavía no hay fotos'), 'Sé el primero: pulsa «Elegir fotos».'));
+    return sec;
+  }
+  sec.append(h('div', { class: 'fotos-cab' },
+    h('span', { class: 'small' }, res.total + (res.total === 1 ? ' foto' : ' fotos') + ' · ' + mb(res.bytes) + ' de unos 400 MB de espacio'),
+    h('button', { class: 'btn ghost', type: 'button', style: 'padding:6px 12px', disabled: S.busy || null, onclick: () => descargarDia(null, 'todas') }, S.busy ? 'Preparando…' : 'Descargar todas')));
+  const orden = [...S.viaje.dias.map(d => d.id), ''];
+  const grupos = new Map(orden.map(id => [id, []]));
+  S.fotos.forEach((f, i) => { (grupos.get(f.dia) || grupos.get('')).push(i); });
+  for (const id of orden){
+    const idxs = grupos.get(id);
+    if (!idxs.length) continue;
+    const label = diaLabel(id);
+    sec.append(h('div', { class: 'sub-h fotos-dia' },
+      h('span', null, label + ' · ' + idxs.length),
+      h('button', { class: 'btn link', type: 'button', disabled: S.busy || null, onclick: () => descargarDia(id, label) }, 'Descargar el día')),
+      h('div', { class: 'fotos-grid' }, idxs.map(i => {
+        const f = S.fotos[i];
+        return h('button', { class: 'foto-mini', type: 'button', onclick: () => abrirFoto(i),
+          'aria-label': 'Ver foto' + (f.pie ? ': ' + f.pie : '') + ', subida por ' + (f.persona ? nombre(f.persona) : 'alguien') },
+          h('img', { src: 'data:image/jpeg;base64,' + f.miniatura, alt: '', loading: 'lazy', decoding: 'async' }));
+      })));
+  }
+  if (S.fotosHayMas) sec.append(h('div', { style: 'text-align:center;margin-top:14px' },
+    h('button', { class: 'btn ghost', type: 'button', disabled: S.fotosCargando || null, onclick: () => cargarFotos(true) }, S.fotosCargando ? 'Cargando…' : 'Ver más fotos')));
+  return sec;
 }
 
 /* ── Vista: tareas ──────────────────────────────────────────────────────── */
@@ -651,7 +901,7 @@ function viewInfo(){
 }
 
 /* ── Render y rutas ─────────────────────────────────────────────────────── */
-const VIEWS = { plan: viewPlan, reservas: viewReservas, comer: viewComer, tareas: viewTareas, gastos: viewGastos, info: viewInfo };
+const VIEWS = { plan: viewPlan, reservas: viewReservas, comer: viewComer, fotos: viewFotos, tareas: viewTareas, gastos: viewGastos, info: viewInfo };
 function render(){
   if (!S.viaje) return;
   renderHeader(); renderBanner(); renderTabs();

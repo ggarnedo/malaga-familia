@@ -4,6 +4,7 @@ App web del viaje familiar a Málaga (Pedregalejo), del 28 de diciembre de 2026 
 
 - **Plan día a día, reservas, restaurantes e información práctica**: salen de `data/viaje.json`. Solo los cambia Gerardo.
 - **Votos, tareas y gastos compartidos**: se guardan en Supabase y se protegen con una clave familiar.
+- **Fotos del viaje**: cada uno sube las suyas (se reducen a 1600 px en el móvil) y todos las ven y descargan, una a una, por días o todas en un ZIP. Para activarlo, ejecuta `supabase/fotos.sql` en el SQL Editor de Supabase.
 - Se puede instalar en el móvil como una app y funciona sin conexión con el último plan descargado.
 
 ## Puesta en marcha de la base de datos (una sola vez)
