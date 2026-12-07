@@ -618,6 +618,9 @@ function abrirFoto(idx){
       idx < lista.length - 1 ? h('button', { class: 'foto-nav next', type: 'button', 'aria-label': 'Foto siguiente', onclick: () => ir(idx + 1) }, '›') : null),
     f.pie ? h('p', { style: 'margin:10px 0 0;font-weight:600' }, f.pie) : null,
     meta,
+    puedeBorrar ? null : h('p', { class: 'small', style: 'margin:6px 0 0' },
+      S.yo ? 'Solo puede borrarla ' + (f.persona ? nombre(f.persona) : 'el organizador') + (f.persona ? ' (quien la subió) o el organizador.' : '.') + ' Tú has entrado como ' + S.yo.nombre + '.'
+           : 'Para borrar tus fotos, elige primero tu nombre arriba a la derecha.'),
     h('div', { class: 'actions' }, puedeBorrar ? bBorrar : null, bCompartir, bGuardar,
       h('button', { class: 'btn ghost', type: 'button', onclick: cerrar }, 'Cerrar')));
   sheet.replaceChildren(box); sheet.hidden = false;
