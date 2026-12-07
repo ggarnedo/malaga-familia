@@ -243,3 +243,4 @@ footer.foot{margin-top:32px;color:var(--muted);font-size:13px;border-top:1px sol
 .foto-nav.prev{left:8px}.foto-nav.next{right:8px}
 .progreso{height:8px;background:var(--field);border-radius:999px;overflow:hidden}
 .progreso span{display:block;height:100%;background:var(--sea);transition:width .2s}
+.group,main>section{min-width:0}.tblwrap{max-width:100%}

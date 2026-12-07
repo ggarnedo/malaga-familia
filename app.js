@@ -17,6 +17,7 @@ const S = {
   view: 'plan',
   dia: null,
   clave: store.get('clave'),
+  admin: store.get('admin'),   // clave de organizador (solo en el móvil de quien la activa)
   yo: store.get('yo'),
   datos: null,
   error: null,
@@ -471,7 +472,7 @@ function abrirEntrada(paso){
       f,
       h('div', { class: 'actions' },
         h('button', { class: 'btn link', type: 'button', onclick: () => {
-          S.clave = null; S.yo = null; S.datos = null; S.docs = null; S.fotos = null; S.fotosResumen = null; store.del('clave'); store.del('yo'); cerrarHoja(); render();
+          S.clave = null; S.yo = null; S.admin = null; S.datos = null; S.docs = null; S.fotos = null; S.fotosResumen = null; store.del('clave'); store.del('yo'); store.del('admin'); cerrarHoja(); render();
         } }, 'Salir de este móvil'),
         h('button', { class: 'btn ghost', type: 'button', onclick: cerrarHoja }, 'Cerrar')));
     sheet.replaceChildren(box); sheet.hidden = false;
@@ -607,16 +608,17 @@ function abrirFoto(idx){
   const bBorrar = h('button', { class: 'btn link', type: 'button', onclick: async () => {
     if (!confirmando){ confirmando = true; bBorrar.textContent = '¿Seguro? Pulsa otra vez para borrarla'; bBorrar.style.color = 'var(--warn)'; return; }
     bBorrar.disabled = true;
-    try{ await rpc('borrar_foto', { p_clave: S.clave, p_id: f.id }); toast('Foto borrada'); cerrar(); S.fotos = null; await cargarFotos(); render(); }
-    catch{ toast('No se ha podido borrar.'); bBorrar.disabled = false; }
+    try{ await rpc('borrar_foto', { p_clave: S.clave, p_id: f.id, p_persona: S.yo ? S.yo.id : null, p_admin: S.admin || null }); toast('Foto borrada'); cerrar(); S.fotos = null; await cargarFotos(); render(); }
+    catch(e){ toast(/no_autorizado/.test(e.message) ? 'Solo quien subió la foto (o el organizador) puede borrarla.' : 'No se ha podido borrar.'); bBorrar.disabled = false; }
   } }, 'Borrar');
+  const puedeBorrar = !!S.admin || !!(S.yo && f.persona && f.persona === S.yo.id);
   const box = h('div', { class: 'sheet foto-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Foto del viaje' },
     h('div', { class: 'foto-marco' }, img,
       idx > 0 ? h('button', { class: 'foto-nav prev', type: 'button', 'aria-label': 'Foto anterior', onclick: () => ir(idx - 1) }, '‹') : null,
       idx < lista.length - 1 ? h('button', { class: 'foto-nav next', type: 'button', 'aria-label': 'Foto siguiente', onclick: () => ir(idx + 1) }, '›') : null),
     f.pie ? h('p', { style: 'margin:10px 0 0;font-weight:600' }, f.pie) : null,
     meta,
-    h('div', { class: 'actions' }, bBorrar, bCompartir, bGuardar,
+    h('div', { class: 'actions' }, puedeBorrar ? bBorrar : null, bCompartir, bGuardar,
       h('button', { class: 'btn ghost', type: 'button', onclick: cerrar }, 'Cerrar')));
   sheet.replaceChildren(box); sheet.hidden = false;
   fotoGrande(f.id).then(b => {
@@ -869,6 +871,25 @@ function viewGastos(){
 }
 
 /* ── Vista: info ────────────────────────────────────────────────────────── */
+function tarjetaOrganizador(){
+  if (S.admin) return h('div', { class: 'card' }, h('div', { class: 'zone' }, 'Organizador'), h('h3', null, 'Modo organizador activado'),
+    h('p', null, 'En este móvil puedes borrar cualquier foto. El resto solo puede borrar las que ha subido.'),
+    h('button', { class: 'btn ghost', type: 'button', onclick: () => { S.admin = null; store.del('admin'); render(); toast('Modo organizador desactivado'); } }, 'Desactivar en este móvil'));
+  const inp = h('input', { type: 'password', id: 'admin-clave', autocomplete: 'off', placeholder: 'Clave de organizador', 'aria-label': 'Clave de organizador' });
+  const activar = async () => {
+    const v = inp.value.trim(); if (!v) return;
+    try{
+      const ok = await rpc('comprobar_admin', { p_clave: S.clave, p_admin: v });
+      if (ok){ S.admin = v; store.set('admin', v); render(); toast('Modo organizador activado'); }
+      else { toast('Esa clave de organizador no es correcta.'); inp.value = ''; }
+    }catch(e){ toast(/comprobar_admin|does not exist/.test(e.message) ? 'Falta preparar la base de datos (fotos_borrar.sql).' : 'No se ha podido comprobar. Revisa la conexión.'); }
+  };
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') activar(); });
+  return h('div', { class: 'card' }, h('div', { class: 'zone' }, 'Organizador'), h('h3', null, 'Modo organizador'),
+    h('p', null, 'Solo para quien organiza el viaje: permite borrar cualquier foto desde este móvil.'),
+    h('div', { class: 'row', style: 'display:flex;gap:8px;flex-wrap:wrap' }, inp, h('button', { class: 'btn sea', type: 'button', onclick: activar }, 'Activar')));
+}
+
 function viewInfo(){
   const p = S.viaje.practico;
   const celda = v => { const m = /^([xh]):(.*)$/.exec(v); return m ? h('td', { class: m[1] }, m[2]) : h('td', { class: 'o' }, v); };
@@ -889,7 +910,8 @@ function viewInfo(){
       h('div', { class: 'card' }, h('div', { class: 'zone' }, 'La casa'), h('h3', null, p.casa.titulo), h('p', null, p.casa.detalle),
         h('div', { class: 'links' }, h('a', { href: mapa(p.casa.mapa), target: '_blank', rel: 'noopener' }, 'Ver en el mapa'))),
       h('div', { class: 'card' }, h('div', { class: 'zone' }, 'En el móvil'), h('h3', null, 'Tenla como una app'), instalar,
-        h('div', { style: 'margin-top:10px' }, compartir))),
+        h('div', { style: 'margin-top:10px' }, compartir)),
+      S.clave ? tarjetaOrganizador() : null),
     h('div', { class: 'group' }, h('h3', null, 'Horarios de estos días'),
       h('div', { class: 'tblwrap' }, h('table', null,
         h('thead', null, h('tr', null, h('th', null, 'Lugar'), p.horarios.cols.map(c => h('th', null, c)))),
