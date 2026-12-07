@@ -604,14 +604,22 @@ function abrirFoto(idx){
     const file = new File([blob], nombreArchivo, { type: 'image/jpeg' });
     try{ if (navigator.canShare({ files: [file] })) await navigator.share({ files: [file] }); else guardarBlob(blob, nombreArchivo); }catch{}
   } }, 'Guardar en el móvil') : null;
-  let confirmando = false;
-  const bBorrar = h('button', { class: 'btn link', type: 'button', onclick: async () => {
-    if (!confirmando){ confirmando = true; bBorrar.textContent = '¿Seguro? Pulsa otra vez para borrarla'; bBorrar.style.color = 'var(--warn)'; return; }
-    bBorrar.disabled = true;
+  const borrarYa = async (btn) => {
+    btn.disabled = true; btn.textContent = 'Borrando…';
     try{ await rpc('borrar_foto', { p_clave: S.clave, p_id: f.id, p_persona: S.yo ? S.yo.id : null, p_admin: S.admin || null }); toast('Foto borrada'); cerrar(); S.fotos = null; await cargarFotos(); render(); }
-    catch(e){ toast(/no_autorizado/.test(e.message) ? 'Solo quien subió la foto (o el organizador) puede borrarla.' : 'No se ha podido borrar.'); bBorrar.disabled = false; }
+    catch(e){ toast(/no_autorizado/.test(e.message) ? 'Solo quien subió la foto (o el organizador) puede borrarla.' : 'No se ha podido borrar.'); btn.disabled = false; btn.textContent = 'Sí, borrar'; }
+  };
+  const bBorrar = h('button', { class: 'btn ghost', type: 'button', style: 'color:var(--warn)', onclick: () => {
+    const bSi = h('button', { class: 'btn danger', type: 'button', onclick: () => borrarYa(bSi) }, 'Sí, borrar');
+    const conf = h('div', { class: 'alert', style: 'margin:12px 0 0' },
+      h('p', { style: 'margin:0 0 10px' }, h('b', null, '¿Borrar esta foto?'), ' Se borra para todos y no se puede recuperar.'),
+      h('div', { class: 'actions', style: 'margin:0' }, bSi,
+        h('button', { class: 'btn ghost', type: 'button', onclick: () => { conf.replaceWith(acciones); } }, 'Cancelar')));
+    acciones.replaceWith(conf);
   } }, 'Borrar');
   const puedeBorrar = !!S.admin || !!(S.yo && f.persona && f.persona === S.yo.id);
+  const acciones = h('div', { class: 'actions' }, puedeBorrar ? bBorrar : null, bCompartir, bGuardar,
+    h('button', { class: 'btn ghost', type: 'button', onclick: cerrar }, 'Cerrar'));
   const box = h('div', { class: 'sheet foto-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Foto del viaje' },
     h('div', { class: 'foto-marco' }, img,
       idx > 0 ? h('button', { class: 'foto-nav prev', type: 'button', 'aria-label': 'Foto anterior', onclick: () => ir(idx - 1) }, '‹') : null,
@@ -621,8 +629,7 @@ function abrirFoto(idx){
     puedeBorrar ? null : h('p', { class: 'small', style: 'margin:6px 0 0' },
       S.yo ? 'Solo puede borrarla ' + (f.persona ? nombre(f.persona) : 'el organizador') + (f.persona ? ' (quien la subió) o el organizador.' : '.') + ' Tú has entrado como ' + S.yo.nombre + '.'
            : 'Para borrar tus fotos, elige primero tu nombre arriba a la derecha.'),
-    h('div', { class: 'actions' }, puedeBorrar ? bBorrar : null, bCompartir, bGuardar,
-      h('button', { class: 'btn ghost', type: 'button', onclick: cerrar }, 'Cerrar')));
+    acciones);
   sheet.replaceChildren(box); sheet.hidden = false;
   fotoGrande(f.id).then(b => {
     if (sheet.firstChild !== box) return;
