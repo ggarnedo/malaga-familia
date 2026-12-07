@@ -434,7 +434,7 @@
    "dn": "1",
    "mo": "ene",
    "title": "Año Nuevo junto al mar",
-   "theme": "Día lento junto al mar: paseo, comida larga en El Tintero, atardecer en Gibralfaro y, de noche, las luces del Botánico.",
+   "theme": "Día lento junto al mar: paseo por Pedregalejo, comida larga en El Cabra, atardecer en Gibralfaro y, de noche, las luces del Botánico.",
    "alert": "1 de enero: cierran Alcazaba, Picasso, Thyssen y Museo de Málaga.",
    "stops": [
     {
@@ -445,10 +445,10 @@
      "meal": false
     },
     {
-     "t": "13:00",
-     "h": "Paseo Pedregalejo – El Palo",
-     "p": "Por el paseo marítimo, llano y junto al mar. Quien prefiera, va en coche directo al restaurante.",
-     "map": "Paseo Marítimo El Palo Málaga",
+     "t": "12:45",
+     "h": "Paseo por Pedregalejo",
+     "p": "Por el paseo marítimo, llano y junto al mar, entre los merenderos y las barcas de espetos. El Cabra está en el mismo paseo, a pocos minutos de casa: quien prefiera, va directo al restaurante.",
+     "map": "Paseo Marítimo Pedregalejo Málaga",
      "chips": [
       {
        "k": "free",
@@ -459,28 +459,27 @@
        "t": "Llano"
       }
      ],
-     "id": "dia-1-paseo-pedregalejo-el-palo",
+     "id": "dia-1-paseo-por-pedregalejo",
      "meal": false
     },
     {
-     "t": "14:30",
+     "t": "13:45",
      "meal": true,
-     "h": "Comida: El Tintero (El Palo)",
-     "p": "Toda una experiencia: los camareros pasean los platos voceando y cada uno se queda lo que le apetece; al final cuentan los platos. Divertidísimo para los niños. Confirmad que abre ese día.",
-     "price": "Se paga por plato · ≈ 25–35 € por adulto",
-     "map": "Restaurante El Tintero El Palo Málaga",
-     "tel": "952 20 68 26",
+     "h": "Comida: El Cabra (Pedregalejo)",
+     "p": "Uno de los merenderos más antiguos y afamados del paseo de Pedregalejo, frente al mar. Arroces, marisco y espetos.",
+     "price": "≈ 35 € por adulto sin bebida",
+     "map": "Restaurante El Cabra Pedregalejo",
      "chips": [
       {
-       "k": "res",
-       "t": "Llamar antes"
+       "k": "free",
+       "t": "Reserva confirmada · 15 personas"
       },
       {
-       "k": "kids",
-       "t": "Diversión garantizada"
+       "k": "easy",
+       "t": "Andando desde casa"
       }
      ],
-     "id": "dia-1-comida-el-tintero-el-palo"
+     "id": "dia-1-comida-el-cabra"
     },
     {
      "t": "17:15",
@@ -728,11 +727,10 @@
   },
   {
    "dia": "Vie 1",
-   "hora": "14:30",
-   "que": "Comida en El Tintero",
-   "estado": "porhacer",
-   "detalle": "Llamar para confirmar que abre el 1 de enero y si coge grupo.",
-   "tel": "952 20 68 26"
+   "hora": "13:45",
+   "que": "Comida en El Cabra",
+   "estado": "confirmada",
+   "detalle": "15 personas. Paseo marítimo de Pedregalejo, a pocos minutos andando de casa."
   },
   {
    "dia": "Sáb 2",
