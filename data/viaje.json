@@ -10,41 +10,22 @@
    "dn": "28",
    "mo": "dic",
    "title": "Llegada sin prisas",
-   "theme": "Viajamos en tres coches y la hora de llegada está abierta. El día se adapta: si llegáis a tiempo, comida frente al mar; si no, cena tranquila y a descansar.",
+   "theme": "Viajamos en tres coches y no llegaremos a comer: comida en ruta, instalación en la casa, paseo por Pedregalejo y primera cena juntos frente al mar en Las Palmeras.",
    "alert": "Lunes: Carmen Thyssen y Museo de Málaga cierran. Lo dejamos para otros días.",
    "stops": [
+    {
+     "t": "Mediodía",
+     "meal": true,
+     "h": "Comida en ruta",
+     "p": "Parada para comer en el camino. No llegamos a Málaga a la hora de comer.",
+     "id": "dia-28-comida-en-ruta"
+    },
     {
      "t": "Al llegar",
      "h": "Llegada e instalación en la casa",
      "p": "Reparto de habitaciones y compra básica para los desayunos de toda la semana. Coordinad la compra con uno de los coches para no ir los tres al súper.",
      "id": "dia-28-llegada-e-instalacion-en-la-casa",
      "meal": false
-    },
-    {
-     "t": "Plan A",
-     "meal": true,
-     "h": "Si llegáis antes de las 14:30: comida en El Cabra",
-     "p": "Uno de los merenderos más antiguos de Pedregalejo. Arroces, marisco y espetos de dorada y gambón. Avisad al restaurante si vais con retraso.",
-     "price": "≈ 35 € por adulto sin bebida",
-     "map": "Restaurante El Cabra Pedregalejo",
-     "chips": [
-      {
-       "k": "res",
-       "t": "Reservar grupo"
-      },
-      {
-       "k": "easy",
-       "t": "Acceso en coche a la puerta"
-      }
-     ],
-     "id": "dia-28-si-llegais-antes-de-las-14-30-comida-en-"
-    },
-    {
-     "t": "Plan B",
-     "meal": true,
-     "h": "Si llegáis más tarde: comer en ruta",
-     "p": "Parada en el camino y, ya en Pedregalejo, merienda o tapas en cualquier bar del paseo.",
-     "id": "dia-28-si-llegais-mas-tarde-comer-en-ruta"
     },
     {
      "t": "18:00",
@@ -66,10 +47,23 @@
     },
     {
      "t": "21:00",
-     "h": "Cena en casa",
-     "p": "Primera noche familiar, sin coche.",
-     "id": "dia-28-cena-en-casa",
-     "meal": false
+     "meal": true,
+     "h": "Cena: Las Palmeras (Pedregalejo)",
+     "p": "Primera cena todos juntos frente al mar, a pocos minutos andando de casa. Merendero de toda la vida, premiado como mejor chiringuito de Málaga: frituras finas, salmonetes, coquinas y barca de espetos (en diciembre, mejor dorada o gambón).",
+     "price": "≈ 35 € por adulto sin bebida",
+     "map": "Restaurante Las Palmeras Pedregalejo",
+     "tel": "952 29 73 79",
+     "chips": [
+      {
+       "k": "res",
+       "t": "Reservar · confirmar que abre de noche"
+      },
+      {
+       "k": "easy",
+       "t": "Andando desde casa"
+      }
+     ],
+     "id": "dia-28-cena-las-palmeras"
     }
    ],
    "nye": false
@@ -331,19 +325,10 @@
     },
     {
      "t": "21:30",
-     "meal": true,
-     "h": "Cena: Las Palmeras o en casa",
-     "p": "Si quedan fuerzas, cena frente al mar. Merendero de toda la vida con buena bodega, frituras finas y barca de espetos. Si no, cena tranquila en casa.",
-     "price": "≈ 35 € por adulto sin bebida",
-     "map": "Restaurante Las Palmeras Pedregalejo",
-     "tel": "952 29 73 79",
-     "chips": [
-      {
-       "k": "res",
-       "t": "Reservar si se confirma"
-      }
-     ],
-     "id": "dia-30-cena-las-palmeras-o-en-casa"
+     "meal": false,
+     "h": "Cena en casa",
+     "p": "Después de un día largo en el centro, cena tranquila en casa.",
+     "id": "dia-30-cena-en-casa"
     }
    ],
    "nye": false
@@ -695,6 +680,14 @@
  ],
  "reservas": [
   {
+   "dia": "Lun 28",
+   "hora": "21:00",
+   "que": "Cena en Las Palmeras",
+   "estado": "porhacer",
+   "detalle": "Mesa para 15 frente al mar. Llamar para reservar y confirmar que ese lunes abren por la noche (en invierno algunas fichas solo indican horario de mediodía).",
+   "tel": "952 29 73 79"
+  },
+  {
    "dia": "Mar 29",
    "hora": "14:00",
    "que": "Comida en El Pimpi",
@@ -709,14 +702,6 @@
    "estado": "confirmada",
    "detalle": "Una mesa para 15. Postigo de los Abades, 4, junto a la Catedral. Pendiente de saber si hay menú de grupo o se pide de carta.",
    "tel": "952 60 23 89"
-  },
-  {
-   "dia": "Mié 30",
-   "hora": "21:30",
-   "que": "Cena en Las Palmeras (opcional)",
-   "estado": "porhacer",
-   "detalle": "Solo si apetece cenar fuera.",
-   "tel": "952 29 73 79"
   },
   {
    "dia": "Jue 31",
