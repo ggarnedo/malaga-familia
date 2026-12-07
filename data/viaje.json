@@ -233,7 +233,7 @@
      "t": "11:00",
      "h": "Museo Automovilístico y de la Moda",
      "p": "En el edificio de La Tabacalera: coches clásicos y de lujo junto a alta costura de cada época. Todo en interior y llano, con sitio para sentarse. Gusta a niños y mayores. Unos 15 minutos en coche o taxi desde casa. Visita de hora y media aproximadamente. El 30 abre de 10:00 a 14:30 y de 16:00 a 19:00.",
-     "price": "Desde 7 € · reducida para niños de 6 a 15 y familias numerosas · gratis menores de 5",
+     "price": "8 € por persona (tarifa reducida de grupo y familia numerosa) · gratis de 0 a 5 años",
      "map": "Museo Automovilístico y de la Moda Málaga",
      "chips": [
       {
@@ -761,21 +761,22 @@
   {
    "dia": "Mié 30",
    "que": "Museo Automovilístico y de la Moda",
-   "estado": "porhacer",
-   "detalle": "Se puede comprar en taquilla. Reducida de 6 a 15 años."
+   "estado": "pendiente",
+   "detalle": "Tarifa oficial: 12 € general, 10 € mayores de 65, 8 € reducida (grupos de más de 15 y familia numerosa), gratis de 0 a 5 años. Nos corresponde la reducida: 8 € por persona, unos 120 € los 15. La tienda online no funciona; el 7 dic escribimos a info@museoautomovilmalaga.com avisando del grupo a las 11:00. Si no contestan, se paga en taquilla ese día. Llevad el carnet de familia numerosa y el de estudiante.",
+   "url": "https://museoautomovilmoda.com/contacto/"
   },
   {
    "dia": "Jue 31",
    "que": "Museo Picasso",
-   "estado": "porhacer",
-   "detalle": "Comprar online unos días antes para el pase de las 11:00. El 31 el museo cierra a las 15:00.",
+   "estado": "pendiente",
+   "detalle": "Pase de las 11:00. La web solo vende hasta 6 entradas, así que el 5 dic pedimos la reserva de grupo por correo a grupos@mpicassom.org (ticket nº 2102145). Esperando confirmación y forma de pago. Previsto: 5 generales a 13 €, 2 mayores de 65 y 1 estudiante a 11 €, el resto gratis (16 años o menos): 98 €. El 31 cierra a las 15:00.",
    "url": "https://www.museopicassomalaga.org/"
   },
   {
    "dia": "Vie 1",
    "que": "Luces del Botánico",
    "estado": "pendiente",
-   "detalle": "Pase del viernes 1 de enero a las 18:30 (todos los pases libres a 4 dic). 11 adultos a 15,50 € y 4 niños a 11,50 € = 216,50 €. Antes de pagar, llamar al 958 10 81 81 (lunes a viernes, 9:00–14:00) para pedir tarifa de grupo (11,30 €, ≈ 170 €). Sin descuento de familia numerosa ni de mayores.",
+   "detalle": "Pase del viernes 1 de enero a las 18:30 (alternativas 18:45 o 19:00). Online solo tarifa general: 11 adultos a 15,50 € y 4 niños a 11,50 € = 216,50 €. El 7 dic pedimos por correo a info@lucesdelaconcepcion.es la tarifa de grupo (11,30 €, unos 170 € los 15). Esperando respuesta; si no llega, también se puede llamar al 958 10 81 81 (lunes a viernes, 9:00–14:00).",
    "url": "https://lucesdelaconcepcion.es/"
   }
  ],
@@ -931,5 +932,5 @@
    }
   ]
  },
- "actualizado": "2026-12-05"
+ "actualizado": "2026-12-07"
 }
