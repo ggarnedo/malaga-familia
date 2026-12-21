@@ -814,7 +814,8 @@
     "casa": {
       "titulo": "Calle Bolivia, Pedregalejo",
       "detalle": "Málaga Este, 29017. Número pendiente de confirmar. Es la dirección para el taxi y el punto de encuentro de los tres coches.",
-      "mapa": "Calle Bolivia, 29017 Málaga"
+      "mapa": "Calle Bolivia, 29017 Málaga",
+      "url": "https://www.booking.com/hotel/es/casa-pedralejo.es.html?checkin=2026-12-28&checkout=2027-01-02&group_adults=8&group_children=7&age=10&age=10&age=11&age=12&age=13&age=15&age=16&no_rooms=1"
     },
     "horarios": {
       "cols": [
