@@ -28,6 +28,21 @@
           "meal": false
         },
         {
+          "t": "Al llegar",
+          "h": "Encargo de Nochevieja en Cocina La Rubia",
+          "p": "Ya hemos hablado con ellos y nos toman el encargo el lunes. Basta con que vayan uno o dos. Está en El Palo, a menos de 10 minutos en coche o unos 25 a pie de casa (aproximado).",
+          "map": "Cocina La Rubia, Calle Mar 29, 29017 Málaga",
+          "tel": "685 92 17 95",
+          "chips": [
+            {
+              "k": "car",
+              "t": "Mejor en coche"
+            }
+          ],
+          "id": "dia-28-encargo-la-rubia",
+          "meal": false
+        },
+        {
           "t": "18:00",
           "h": "Paseo corto por Pedregalejo",
           "p": "Barcas en la arena, casitas bajas y la estatua del espetero. Tramo llano, con terrazas para parar.",
@@ -77,21 +92,6 @@
       "theme": "Mañana desde las 11:00 en la manzana más bonita de Málaga: Alcazaba, Teatro Romano y Catedral están a pocos minutos a pie entre sí y de El Pimpi. Por la tarde, paseo por el centro y, de noche, las luces de calle Larios.",
       "alert": "Martes: el Centre Pompidou cierra. El resto está abierto.",
       "stops": [
-        {
-          "t": "10:00",
-          "h": "Encargo de Nochevieja en Cocina La Rubia",
-          "p": "Solo un coche con una o dos personas: encargar la comida del 31 y, desde allí, directos a la Alcazaba. Está en El Palo, a menos de 10 minutos en coche o unos 25 a pie de casa (aproximado). El lunes 28 cierran.",
-          "map": "Cocina La Rubia, Calle Mar 29, 29017 Málaga",
-          "tel": "685 92 17 95",
-          "chips": [
-            {
-              "k": "car",
-              "t": "Mejor en coche"
-            }
-          ],
-          "id": "dia-29-encargo-la-rubia",
-          "meal": false
-        },
         {
           "t": "10:30",
           "h": "Salida de casa",
@@ -669,7 +669,7 @@
           "nombre": "Cocina La Rubia",
           "zona": "El Palo · para llevar",
           "precio": "",
-          "desc": "Comida casera para llevar, en calle Mar 29. Gustan sus croquetas y ensaladillas. Martes a viernes de 10:00 a 16:00, sábado y domingo de 11:00 a 16:00, lunes cerrado. Candidata para el encargo de Nochevieja.",
+          "desc": "Comida casera para llevar, en calle Mar 29. Gustan sus croquetas y ensaladillas. Horario de Google: martes a viernes de 10:00 a 16:00, sábado y domingo de 11:00 a 16:00, lunes cerrado. Para nosotros, encargo de Nochevieja el lunes 28, ya hablado.",
           "mapa": "Cocina La Rubia, Calle Mar 29, 29017 Málaga",
           "tel": "685 92 17 95"
         }
@@ -865,6 +865,17 @@
         ]
       },
       {
+        "titulo": "Lunes 28 · encargo en Cocina La Rubia",
+        "dia": "Lun 28",
+        "nota": "Calle Mar 29, El Palo. Ya hablado: nos toman el encargo el lunes. Preguntad qué carne tienen para calentar y hasta qué hora se recoge el 31.",
+        "mapa": "Cocina La Rubia, Calle Mar 29, 29017 Málaga",
+        "tel": "685 92 17 95",
+        "items": [
+          "Encargar la carne asada (3 kg)",
+          "Encargar ensaladilla (2 kg), empanada (2) y croquetas (45)"
+        ]
+      },
+      {
         "titulo": "Lunes 28 · supermercado, con la compra de los desayunos",
         "dia": "Lun 28",
         "items": [
@@ -874,17 +885,6 @@
           "Turrones y mantecados (1,5 kg)",
           "Cotillón, servilletas, platos y vasos",
           "Picos, mayonesa y patatas para asar"
-        ]
-      },
-      {
-        "titulo": "Martes 29 · encargo en Cocina La Rubia, 10:00",
-        "dia": "Mar 29",
-        "nota": "Calle Mar 29, El Palo. Martes a viernes de 10:00 a 16:00; lunes cerrado. Preguntad si cogen encargos para el 31, qué carne tienen para calentar y hasta qué hora se recoge ese día.",
-        "mapa": "Cocina La Rubia, Calle Mar 29, 29017 Málaga",
-        "tel": "685 92 17 95",
-        "items": [
-          "Encargar la carne asada (3 kg)",
-          "Encargar ensaladilla (2 kg), empanada (2) y croquetas (45)"
         ]
       },
       {
