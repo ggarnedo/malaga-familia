@@ -26,6 +26,7 @@ const S = {
   draftGasto: null,
   confirmar: null,
   installPrompt: null,
+  privado: store.get('privado'),   // dirección de la casa; se guarda para verla sin conexión
   docs: null,
   docsCargando: false,
   docTitulo: '',
@@ -107,10 +108,11 @@ async function sync(opts = {}){
   try{
     S.datos = await rpc('estado', { p_clave: S.clave });
     S.error = null;
+    try{ S.privado = await rpc('info_privada', { p_clave: S.clave }); store.set('privado', S.privado); }catch(e){ if (e.clave) throw e; }
     if (S.yo && !S.datos.personas.some(p => p.id === S.yo.id)){ S.yo = null; store.del('yo'); }
   }catch(e){
     if (e.clave){
-      S.clave = null; S.datos = null; store.del('clave');
+      S.clave = null; S.datos = null; S.privado = null; store.del('clave'); store.del('privado');
       toast('La clave familiar ha cambiado. Vuelve a entrar.');
     } else {
       S.error = 'Sin conexión con la base de datos. Lo compartido puede no estar al día.';
@@ -496,7 +498,7 @@ function abrirEntrada(paso){
       f,
       h('div', { class: 'actions' },
         h('button', { class: 'btn link', type: 'button', onclick: () => {
-          S.clave = null; S.yo = null; S.admin = null; S.datos = null; S.docs = null; S.fotos = null; S.fotosResumen = null; store.del('clave'); store.del('yo'); store.del('admin'); cerrarHoja(); render();
+          S.clave = null; S.yo = null; S.admin = null; S.datos = null; S.privado = null; store.del('privado'); S.docs = null; S.fotos = null; S.fotosResumen = null; store.del('clave'); store.del('yo'); store.del('admin'); cerrarHoja(); render();
         } }, 'Salir de este móvil'),
         h('button', { class: 'btn ghost', type: 'button', onclick: cerrarHoja }, 'Cerrar')));
     sheet.replaceChildren(box); sheet.hidden = false;
@@ -924,6 +926,14 @@ function tarjetaOrganizador(){
     h('div', { class: 'row', style: 'display:flex;gap:8px;flex-wrap:wrap' }, inp, h('button', { class: 'btn sea', type: 'button', onclick: activar }, 'Activar')));
 }
 
+function tarjetaCasa(publica){
+  const c = S.clave && S.privado && S.privado.casa;
+  if (!c) return h('div', { class: 'card' }, h('div', { class: 'zone' }, 'La casa'), h('h3', null, publica.titulo), h('p', null, publica.detalle),
+    BACKEND && !S.clave ? h('button', { class: 'btn sea', type: 'button', onclick: () => abrirEntrada(1) }, 'Entrar') : null);
+  return h('div', { class: 'card' }, h('div', { class: 'zone' }, 'La casa'), h('h3', null, c.titulo), h('p', null, c.detalle),
+    h('div', { class: 'links' }, h('a', { href: mapa(c.mapa), target: '_blank', rel: 'noopener' }, 'Ver en el mapa'),
+      c.url ? h('a', { href: c.url, target: '_blank', rel: 'noopener' }, 'Ver la casa en Booking') : null));
+}
 function viewInfo(){
   const p = S.viaje.practico;
   const celda = v => { const m = /^([xh]):(.*)$/.exec(v); return m ? h('td', { class: m[1] }, m[2]) : h('td', { class: 'o' }, v); };
@@ -941,9 +951,7 @@ function viewInfo(){
     h('h2', null, 'Información práctica'),
     h('p', { class: 'lead' }, S.viaje.grupo + '. Desayunos en casa, comidas fuera.'),
     h('div', { class: 'cards' },
-      h('div', { class: 'card' }, h('div', { class: 'zone' }, 'La casa'), h('h3', null, p.casa.titulo), h('p', null, p.casa.detalle),
-        h('div', { class: 'links' }, h('a', { href: mapa(p.casa.mapa), target: '_blank', rel: 'noopener' }, 'Ver en el mapa'),
-          p.casa.url ? h('a', { href: p.casa.url, target: '_blank', rel: 'noopener' }, 'Ver la casa en Booking') : null)),
+      tarjetaCasa(p.casa),
       h('div', { class: 'card' }, h('div', { class: 'zone' }, 'En el móvil'), h('h3', null, 'Tenla como una app'), instalar,
         h('div', { style: 'margin-top:10px' }, compartir)),
       S.clave ? tarjetaOrganizador() : null),
