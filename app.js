@@ -282,6 +282,9 @@ function bloqueNochevieja(){
     S.datos ? h('p', { class: 'small' }, 'Marcad lo que ya esté: lo ve toda la familia. En ', h('a', { href: '#tareas' }, 'Tareas'), ' podéis apuntaros a cada cosa.')
       : h('p', { class: 'small' }, 'Con la clave familiar podéis ir marcando lo que ya está. ', BACKEND ? h('button', { class: 'btn link', type: 'button', onclick: () => abrirEntrada(S.clave ? 2 : 1) }, 'Entrar') : null),
     n.compra.map(g => h('div', { class: 'compra' }, h('h3', null, g.titulo), g.nota ? h('p', { class: 'small' }, g.nota) : null,
+      g.mapa || g.tel ? h('div', { class: 'links' },
+        g.mapa ? h('a', { href: mapa(g.mapa), target: '_blank', rel: 'noopener' }, 'Ver en el mapa') : null,
+        g.tel ? h('a', { href: telHref(g.tel) }, 'Llamar ', h('span', { class: 'tel' }, g.tel)) : null) : null,
       h('ul', null, g.items.map(x => itemCompra(x, g.dia))))),
     h('details', { class: 'planb' }, h('summary', null, 'Plan B: chef, catering u hotel'),
     h('p', { class: 'small' }, n.opcionesIntro),

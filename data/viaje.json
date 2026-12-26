@@ -78,6 +78,21 @@
       "alert": "Martes: el Centre Pompidou cierra. El resto está abierto.",
       "stops": [
         {
+          "t": "10:00",
+          "h": "Encargo de Nochevieja en Cocina La Rubia",
+          "p": "Solo un coche con una o dos personas: encargar la comida del 31 y, desde allí, directos a la Alcazaba. Está en El Palo, a menos de 10 minutos en coche o unos 25 a pie de casa (aproximado). El lunes 28 cierran.",
+          "map": "Cocina La Rubia, Calle Mar 29, 29017 Málaga",
+          "tel": "685 92 17 95",
+          "chips": [
+            {
+              "k": "car",
+              "t": "Mejor en coche"
+            }
+          ],
+          "id": "dia-29-encargo-la-rubia",
+          "meal": false
+        },
+        {
           "t": "10:30",
           "h": "Salida de casa",
           "p": "Dos coches y un taxi. Parking de la Alcazaba (bajo la calle Alcazabilla), justo al lado de todo lo de la mañana y de El Pimpi: se deja el coche y no se vuelve a mover hasta la tarde.",
@@ -648,6 +663,15 @@
           "desc": "Pescaíto y marisco en subasta: los camareros cantan los platos y cada uno elige. Se paga por plato. Ruidoso, auténtico y genial con niños.",
           "mapa": "Restaurante El Tintero El Palo Málaga",
           "tel": "952 20 68 26"
+        },
+        {
+          "id": "r-cocina-la-rubia",
+          "nombre": "Cocina La Rubia",
+          "zona": "El Palo · para llevar",
+          "precio": "",
+          "desc": "Comida casera para llevar, en calle Mar 29. Gustan sus croquetas y ensaladillas. Martes a viernes de 10:00 a 16:00, sábado y domingo de 11:00 a 16:00, lunes cerrado. Candidata para el encargo de Nochevieja.",
+          "mapa": "Cocina La Rubia, Calle Mar 29, 29017 Málaga",
+          "tel": "685 92 17 95"
         }
       ]
     },
@@ -833,12 +857,10 @@
     ],
     "compra": [
       {
-        "titulo": "Antes del viaje · por teléfono",
+        "titulo": "Antes del viaje · el postre",
         "dia": "",
-        "nota": "La Canasta, encargos: 952 241 748. Preguntad si aún cogen encargos para el 31, hasta qué hora se recogen y si los llevan a casa.",
+        "nota": "La Canasta, encargos: 952 241 748. Preguntad si aún cogen encargos para el 31 y hasta qué hora se recogen.",
         "items": [
-          "Encargar ensaladilla (2 kg), empanada (2) y croquetas (45)",
-          "Encargar la carne asada (3 kg)",
           "Encargar el roscón o la tarta"
         ]
       },
@@ -855,6 +877,17 @@
         ]
       },
       {
+        "titulo": "Martes 29 · encargo en Cocina La Rubia, 10:00",
+        "dia": "Mar 29",
+        "nota": "Calle Mar 29, El Palo. Martes a viernes de 10:00 a 16:00; lunes cerrado. Preguntad si cogen encargos para el 31, qué carne tienen para calentar y hasta qué hora se recoge ese día.",
+        "mapa": "Cocina La Rubia, Calle Mar 29, 29017 Málaga",
+        "tel": "685 92 17 95",
+        "items": [
+          "Encargar la carne asada (3 kg)",
+          "Encargar ensaladilla (2 kg), empanada (2) y croquetas (45)"
+        ]
+      },
+      {
         "titulo": "Miércoles 30 · encargo en Atarazanas, 13:30",
         "dia": "Mié 30",
         "items": [
@@ -866,7 +899,7 @@
       {
         "titulo": "Jueves 31 · recoger",
         "dia": "Jue 31",
-        "nota": "Todo por la mañana: por la tarde casi todo cierra pronto. Llevad nevera portátil.",
+        "nota": "Llevad nevera portátil. Después de Atarazanas, pasad por La Rubia antes de las 16:00 (horario normal de los jueves: confirmad el del 31).",
         "items": [
           "Recoger marisco, jamón y quesos en Atarazanas",
           "Recoger la carne, la ensaladilla y el postre",
