@@ -166,7 +166,7 @@
           "t": "14:00",
           "meal": true,
           "h": "Comida: El Pimpi",
-          "p": "Bodega malagueña con barricas firmadas, patios y cocina andaluza. A 3 minutos de la Catedral.",
+          "p": "Bodega malagueña con barricas firmadas, patios y cocina andaluza. A 3 minutos de la Catedral. Estamos en el salón privado «Antonio Banderas», en el piso superior; hay ascensor.",
           "price": "≈ 30 € por adulto sin bebida",
           "map": "El Pimpi Málaga",
           "chips": [
@@ -721,7 +721,7 @@
       "hora": "14:00",
       "que": "Comida en El Pimpi",
       "estado": "confirmada",
-      "detalle": "15 personas. Calle Granada 62.",
+      "detalle": "15 personas. Calle Granada 62. Salón privado «Antonio Banderas», en el piso superior; hay ascensor. Gestión de Sonia.",
       "tel": "952 225 403"
     },
     {
