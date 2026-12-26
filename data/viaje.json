@@ -536,9 +536,16 @@
       "wd": "Sáb",
       "dn": "2",
       "mo": "ene",
-      "title": "Museo de Málaga, puerto y despedida",
-      "theme": "Última mañana cultural y comida de despedida antes de coger los coches.",
+      "title": "Museo de Málaga, puerto y vuelta a casa",
+      "theme": "Última mañana cultural y salida antes de comer.",
       "stops": [
+        {
+          "t": "9:15",
+          "h": "Maletas y salida de la casa",
+          "p": "Coches cargados antes de ir al centro, para salir de viaje directamente desde allí. No dejéis nada a la vista en el parking. Confirmad la hora de salida con la casa.",
+          "id": "dia-2-maletas",
+          "meal": false
+        },
         {
           "t": "10:00",
           "h": "Museo de Málaga (Palacio de la Aduana)",
@@ -572,25 +579,9 @@
           "meal": false
         },
         {
-          "t": "14:00",
-          "meal": true,
-          "h": "Comida de despedida: Miguelito el Cariñoso o El Caleño",
-          "p": "De vuelta en Pedregalejo, frente al mar. Paella de marisco y fritura para cerrar el viaje.",
-          "price": "≈ 25–35 € por adulto sin bebida",
-          "map": "Miguelito el Cariñoso Pedregalejo",
-          "tel": "952 29 94 43",
-          "chips": [
-            {
-              "k": "res",
-              "t": "Reservar grupo"
-            }
-          ],
-          "id": "dia-2-comida-de-despedida-miguelito-el-carinos"
-        },
-        {
-          "t": "Tarde",
+          "t": "13:00",
           "h": "Vuelta a casa",
-          "p": "Buen viaje y feliz 2027.",
+          "p": "Salimos antes de comer y paramos en ruta. Buen viaje y feliz 2027.",
           "id": "dia-2-vuelta-a-casa",
           "meal": false
         }
@@ -730,14 +721,6 @@
       "que": "Comida en El Cabra",
       "estado": "confirmada",
       "detalle": "15 personas. Paseo marítimo de Pedregalejo, a pocos minutos andando de casa."
-    },
-    {
-      "dia": "Sáb 2",
-      "hora": "14:00",
-      "que": "Comida de despedida (Miguelito el Cariñoso o El Caleño)",
-      "estado": "porhacer",
-      "detalle": "Mesa para 15 frente al mar.",
-      "tel": "952 29 94 43"
     }
   ],
   "entradas": [
