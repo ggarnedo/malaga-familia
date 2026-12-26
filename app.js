@@ -116,6 +116,7 @@ async function sync(opts = {}){
       S.error = 'Sin conexión con la base de datos. Lo compartido puede no estar al día.';
     }
   }
+  if (S.view === 'reservas' && S.docs !== null) cargarDocs();   // por si alguien ha subido algo desde otro móvil
   if (opts.quiet && editing()) return;   // no pisar lo que alguien está escribiendo
   render();
 }
@@ -290,8 +291,8 @@ const TIPOS_DOC = { pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg
 async function cargarDocs(){
   if (!BACKEND || !S.clave || S.docsCargando) return;
   S.docsCargando = true;
-  try{ S.docs = await rpc('listar_documentos', { p_clave: S.clave }); }
-  catch(e){ S.docs = S.docs || []; if (/listar_documentos/.test(e.message)) S.docsError = true; }
+  try{ S.docs = await rpc('listar_documentos', { p_clave: S.clave }); S.docsFallo = false; }
+  catch(e){ S.docs = S.docs || []; S.docsFallo = true; if (/listar_documentos/.test(e.message)) S.docsError = true; }
   S.docsCargando = false;
   if (S.view === 'reservas' && !editing()) render();
 }
@@ -359,7 +360,9 @@ function bloqueDocs(){
       h('span', { class: 'a' },
         h('button', { class: 'btn sea', type: 'button', style: 'padding:6px 12px', onclick: () => abrirDoc(d) }, 'Abrir'),
         botonBorrar('d' + d.id, async () => { S.busy = true; render(); try{ await rpc('borrar_documento', { p_clave: S.clave, p_id: d.id }); toast('Documento borrado'); }catch{ toast('No se ha podido borrar.'); } S.busy = false; await cargarDocs(); render(); }))))));
-  } else sec.push(h('p', { class: 'small' }, 'Todavía no hay documentos. Sube aquí los PDF de las entradas y las confirmaciones de reserva.'));
+  } else if (S.docsFallo) sec.push(h('p', { class: 'small' }, 'No se han podido cargar los documentos. Revisa la conexión. ',
+      h('button', { class: 'btn link', type: 'button', onclick: () => { S.docs = null; render(); } }, 'Reintentar')));
+  else sec.push(h('p', { class: 'small' }, 'Todavía no hay documentos. Sube aquí los PDF de las entradas y las confirmaciones de reserva.'));
   const file = h('input', { type: 'file', id: 'doc-file', accept: 'application/pdf,image/*', style: 'display:none', onchange: e => { const f = e.target.files[0]; if (f) subirDoc(f); e.target.value = ''; } });
   sec.push(h('div', { class: 'panel form', style: 'margin-top:10px' },
     h('div', { class: 'row' },
@@ -962,6 +965,7 @@ function route(){
   if (!S.dia) S.dia = diaPorDefecto();
   S.confirmar = null;
   render();
+  if (S.view === 'reservas' && S.docs !== null) cargarDocs();
   if (scrollTo){ const el = document.getElementById(scrollTo); if (el) el.scrollIntoView({ block: 'start' }); }
   else if (prev !== S.view + (S.dia || '')) window.scrollTo(0, 0);
 }
