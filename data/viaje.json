@@ -23,7 +23,7 @@
         {
           "t": "Al llegar",
           "h": "Llegada e instalación en la casa",
-          "p": "Reparto de habitaciones y compra básica para los desayunos de toda la semana. Coordinad la compra con uno de los coches para no ir los tres al súper.",
+          "p": "Reparto de habitaciones y compra básica para los desayunos de toda la semana. Coordinad la compra con uno de los coches para no ir los tres al súper. Aprovechad para traer también la bebida, los turrones y el cotillón de Nochevieja, y comprobad que funciona el horno y que hay vajilla y sillas para 15.",
           "id": "dia-28-llegada-e-instalacion-en-la-casa",
           "meal": false
         },
@@ -261,6 +261,20 @@
           "meal": false
         },
         {
+          "t": "13:30",
+          "h": "Encargo en el Mercado de Atarazanas",
+          "p": "Basta con que vayan dos: dejar encargados el marisco, el jamón y los quesos para recogerlos el 31, y preguntar a qué hora cierran ese día. Los demás pueden seguir de paseo hasta la comida.",
+          "map": "Mercado Central de Atarazanas Málaga",
+          "chips": [
+            {
+              "k": "easy",
+              "t": "Llano"
+            }
+          ],
+          "id": "dia-30-encargo-atarazanas",
+          "meal": false
+        },
+        {
           "t": "14:30",
           "meal": true,
           "h": "Comida: El Refectorium Catedral",
@@ -340,7 +354,7 @@
       "mo": "dic",
       "nye": true,
       "title": "Nochevieja",
-      "theme": "Mañana tranquila en el Museo Picasso y tapeo en el mercado; tarde en casa y gran cena de Nochevieja sin que nadie cocine.",
+      "theme": "Mañana tranquila en el Museo Picasso y tapeo en el mercado; tarde en casa y gran cena de Nochevieja, casi todo frío o ya hecho.",
       "alert": "Día 31: la Alcazaba cierra y los museos abren solo por la mañana (hasta las 15:00). Esa noche nadie conduce: taxis si alguien baja al centro.",
       "stops": [
         {
@@ -365,7 +379,7 @@
         {
           "t": "13:00",
           "h": "Mercado de Atarazanas",
-          "p": "Mercado central con vidriera histórica, a 10 minutos a pie del Picasso. Paseo entre puestos de pescado, fruta y especias.",
+          "p": "Mercado central con vidriera histórica, a 10 minutos a pie del Picasso. Paseo entre puestos de pescado, fruta y especias. Aquí se recoge el encargo para la cena.",
           "map": "Mercado Central de Atarazanas Málaga",
           "chips": [
             {
@@ -380,14 +394,14 @@
           "t": "13:45",
           "meal": true,
           "h": "Comida ligera en Atarazanas",
-          "p": "Tapeo en las barras del mercado para no llegar llenos a la cena.",
+          "p": "Tapeo en las barras del mercado para no llegar llenos a la cena. Recoged el marisco lo último, antes de que cierren los puestos, y llevadlo a casa en la nevera portátil.",
           "price": "≈ 15–25 € por adulto",
           "id": "dia-31-comida-ligera-en-atarazanas"
         },
         {
           "t": "16:00",
           "h": "Casa: siesta y preparativos",
-          "p": "Mesa, cotillón y música. La cena la prepara un chef o un catering: nadie cocina.",
+          "p": "Mesa, cotillón y música. El marisco y la ensaladilla, en la nevera hasta servirlos. Hacia las 20:45, la carne al horno.",
           "id": "dia-31-casa-siesta-y-preparativos",
           "meal": false
         },
@@ -395,11 +409,11 @@
           "t": "21:30",
           "meal": true,
           "h": "Cena de Nochevieja en casa",
-          "p": "Con chef a domicilio o catering, por decidir. Las opciones y sus precios están en la sección Nochevieja: votad la que prefiráis.",
+          "p": "Picoteo, marisco, un plato caliente y postre, todo comprado o encargado. El menú y la lista de la compra están más abajo.",
           "chips": [
             {
-              "k": "res",
-              "t": "Por decidir"
+              "k": "free",
+              "t": "En casa"
             }
           ],
           "id": "dia-31-cena-de-nochevieja-en-casa"
@@ -706,9 +720,9 @@
     {
       "dia": "Jue 31",
       "hora": "21:30",
-      "que": "Cena de Nochevieja",
+      "que": "Cena de Nochevieja en casa",
       "estado": "porhacer",
-      "detalle": "Elegir entre chef a domicilio y catering. Ver Nochevieja."
+      "detalle": "Cenamos en casa con cosas compradas o de encargo. Faltan el encargo y las compras: el menú y la lista por días están en el plan del 31."
     },
     {
       "dia": "Vie 1",
@@ -764,14 +778,13 @@
     }
   ],
   "nochevieja": {
-    "intro": "Cena en casa sin que nadie cocine, o salir a un hotel. Precios de referencia del año pasado: los de 2026 aún no están publicados. Votad la opción que prefiráis.",
+    "intro": "Cenamos en casa. Casi todo se compra frío o ya hecho y solo hay que calentar la carne. Cantidades orientativas para 15: si alguien tiene alergia o no come algo, avisad antes de comprar.",
     "opciones": [
       {
         "id": "nv-chef",
         "nombre": "Chef a domicilio",
         "precio": "≈ 65–90 € por persona",
         "desc": "El chef compra, cocina en casa, sirve la mesa y deja la cocina recogida. Bebida aparte. Consultas pendientes a Chef Privado Málaga y Summumm.",
-        "recomendada": true,
         "contactos": [
           {
             "n": "Chef Privado Málaga",
@@ -808,7 +821,79 @@
         "desc": "Cena servida, bodega, uvas, cotillón, copa y DJ hasta las 3:00. Junto a la estación María Zambrano, zona sin encanto."
       }
     ],
-    "descartadas": "Descartadas por precio: NH Málaga (275 € adulto) y la azotea del AC Málaga Palacio (290 € adulto)."
+    "descartadas": "Descartadas por precio: NH Málaga (275 € adulto) y la azotea del AC Málaga Palacio (290 € adulto).",
+    "menu": [
+      {
+        "n": "Para picar",
+        "t": "Jamón ibérico, tabla de quesos, ensaladilla malagueña y picos"
+      },
+      {
+        "n": "Marisco",
+        "t": "Langostinos o gambas ya cocidos"
+      },
+      {
+        "n": "Plato caliente",
+        "t": "Carne asada de encargo, solo para calentar, con patatas y ensalada"
+      },
+      {
+        "n": "Para los más jóvenes",
+        "t": "Empanada y croquetas"
+      },
+      {
+        "n": "Postre",
+        "t": "Turrones, mantecados y un roscón o una tarta"
+      },
+      {
+        "n": "Medianoche",
+        "t": "Las 12 uvas y brindis con cava, o espumoso sin alcohol"
+      }
+    ],
+    "compra": [
+      {
+        "titulo": "Antes del viaje · por teléfono",
+        "dia": "",
+        "nota": "La Canasta, encargos: 952 241 748. Preguntad si aún cogen encargos para el 31, hasta qué hora se recogen y si los llevan a casa.",
+        "items": [
+          "Encargar ensaladilla (2 kg), empanada (2) y croquetas (45)",
+          "Encargar la carne asada (3 kg)",
+          "Encargar el roscón o la tarta"
+        ]
+      },
+      {
+        "titulo": "Lunes 28 · supermercado, con la compra de los desayunos",
+        "dia": "Lun 28",
+        "items": [
+          "Cava (4 botellas) y espumoso sin alcohol (2)",
+          "Vino (6 botellas)",
+          "Refrescos y agua",
+          "Turrones y mantecados (1,5 kg)",
+          "Cotillón, servilletas, platos y vasos",
+          "Picos, mayonesa y patatas para asar"
+        ]
+      },
+      {
+        "titulo": "Miércoles 30 · encargo en Atarazanas, 13:30",
+        "dia": "Mié 30",
+        "items": [
+          "Encargar langostino cocido (2 kg)",
+          "Encargar jamón ibérico cortado (600 g) y quesos (1 kg)",
+          "Preguntar en Atarazanas a qué hora cierran el 31"
+        ]
+      },
+      {
+        "titulo": "Jueves 31 · recoger",
+        "dia": "Jue 31",
+        "nota": "Todo por la mañana: por la tarde casi todo cierra pronto. Llevad nevera portátil.",
+        "items": [
+          "Recoger marisco, jamón y quesos en Atarazanas",
+          "Recoger la carne, la ensaladilla y el postre",
+          "Uvas (2 kg)",
+          "Pan y ensalada",
+          "Hielo (4 bolsas)"
+        ]
+      }
+    ],
+    "opcionesIntro": "Si al final no llega algún encargo o cambiamos de idea. Los precios de los hoteles son del año pasado."
   },
   "practico": {
     "casa": {

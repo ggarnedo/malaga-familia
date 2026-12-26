@@ -274,8 +274,17 @@ function viewPlan(){
 function bloqueNochevieja(){
   const n = S.viaje.nochevieja;
   return h('div', { class: 'nye-block', id: 'nochevieja' },
-    h('h2', null, 'Cena de Nochevieja: opciones'),
+    h('h2', null, 'Cena de Nochevieja en casa'),
     h('p', { class: 'theme' }, n.intro),
+    h('div', { class: 'sub-h' }, 'Menú'),
+    h('dl', { class: 'menu' }, n.menu.map(m => h('div', null, h('dt', null, m.n), h('dd', null, m.t)))),
+    h('div', { class: 'sub-h', id: 'compra' }, 'Lista de la compra'),
+    S.datos ? h('p', { class: 'small' }, 'Marcad lo que ya esté: lo ve toda la familia. En ', h('a', { href: '#tareas' }, 'Tareas'), ' podéis apuntaros a cada cosa.')
+      : h('p', { class: 'small' }, 'Con la clave familiar podéis ir marcando lo que ya está. ', BACKEND ? h('button', { class: 'btn link', type: 'button', onclick: () => abrirEntrada(S.clave ? 2 : 1) }, 'Entrar') : null),
+    n.compra.map(g => h('div', { class: 'compra' }, h('h3', null, g.titulo), g.nota ? h('p', { class: 'small' }, g.nota) : null,
+      h('ul', null, g.items.map(x => itemCompra(x, g.dia))))),
+    h('details', { class: 'planb' }, h('summary', null, 'Plan B: chef, catering u hotel'),
+    h('p', { class: 'small' }, n.opcionesIntro),
     n.opciones.map(o => h('div', { class: 'option' + (o.recomendada ? ' rec' : '') },
       o.recomendada ? h('div', { class: 'tag' }, 'Recomendada') : null,
       h('div', { class: 'nrow' }, h('h3', null, o.nombre), h('span', { class: 'pr' }, o.precio)),
@@ -283,7 +292,16 @@ function bloqueNochevieja(){
       o.contactos ? h('div', { class: 'links' }, o.contactos.map(c =>
         h('a', { href: telHref(c.tel) }, c.n + ' ', h('span', { class: 'tel' }, c.tel)))) : null,
       votos(o.id))),
-    h('p', { class: 'small', style: 'margin-top:12px' }, n.descartadas));
+    h('p', { class: 'small', style: 'margin-top:12px' }, n.descartadas)));
+}
+// Cada artículo es una tarea con el mismo título: marcarlo aquí o en Tareas es lo mismo.
+function itemCompra(titulo, dia){
+  const t = S.datos && S.datos.tareas.find(t => t.titulo === titulo && (t.dia || '') === dia);
+  if (!t) return h('li', { class: 'fijo' }, titulo);
+  return h('li', { class: t.hecha ? 'done' : null }, h('label', null,
+    h('input', { type: 'checkbox', checked: t.hecha, disabled: S.busy || null,
+      onchange: e => act('actualizar_tarea', { p_id: t.id, p_hecha: e.target.checked, p_responsable: t.responsable }, e.target.checked ? 'Hecho' : null) }),
+    h('span', null, titulo, t.responsable ? h('small', null, ' · ' + nombre(t.responsable)) : null)));
 }
 
 /* ── Documentos privados (resguardos y entradas) ───────────────────────── */
@@ -385,7 +403,7 @@ function viewReservas(){
       (r.tel || r.url) ? h('div', { class: 'links' },
         r.tel ? h('a', { href: telHref(r.tel) }, 'Llamar ', h('span', { class: 'tel' }, r.tel)) : null,
         r.url ? h('a', { href: r.url, target: '_blank', rel: 'noopener' }, 'Web de entradas') : null,
-        r.que === 'Cena de Nochevieja' ? h('a', { href: '#nochevieja' }, 'Ver opciones') : null) : null));
+        /^Cena de Nochevieja/.test(r.que) ? h('a', { href: '#nochevieja' }, 'Ver menú y compra') : null) : null));
   return h('section', null,
     h('h2', null, 'Reservas y entradas'),
     h('p', { class: 'lead' }, 'Qué está cerrado y qué falta. Lo actualiza Gerardo.'),
