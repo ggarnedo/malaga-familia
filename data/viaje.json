@@ -491,8 +491,8 @@
           "map": "Jardín Botánico Histórico La Concepción Málaga",
           "chips": [
             {
-              "k": "res",
-              "t": "Entradas pendientes"
+              "k": "free",
+              "t": "Entradas compradas"
             },
             {
               "k": "kids",
@@ -505,7 +505,7 @@
           ],
           "id": "dia-1-luces-del-jardin-botanico-la-concepcion",
           "meal": false,
-          "price": "Pase de las 18:30 · 15,50 € adulto · 11,50 € niño de 3 a 12 · ≈ 216 € los 15 (se intentará tarifa de grupo, 11,30 €)"
+          "price": "Entradas compradas (15) para el pase de las 18:30 · 169,50 €"
         },
         {
           "t": "20:30",
@@ -891,7 +891,7 @@
           "3 pases"
         ]
       ],
-      "nota": "Pases de luces de calle Larios: 18:30, 20:00 y 21:30, unos 8 minutos cada uno. Confirmad horarios unos días antes del viaje."
+      "nota": "Pases de luces de calle Larios: 18:30, 20:30 y 22:00, unos 8 minutos cada uno. El 31 se encienden las luces, pero sin música. Confirmad horarios unos días antes del viaje."
     },
     "tarjetas": [
       {
@@ -916,5 +916,5 @@
       }
     ]
   },
-  "actualizado": "2026-12-07"
+  "actualizado": "2026-12-26"
 }
